@@ -1,4 +1,4 @@
-name: Deploy JUMATI to GitHub Pages
+﻿name: Deploy JUMATI to GitHub Pages
 
 on:
   push:
@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   build:
+    environment:
+      name: github-pages
     runs-on: ubuntu-latest
 
     steps:
@@ -44,3 +46,4 @@ jobs:
 
       - name: Publicar JUMATI
         uses: actions/deploy-pages@v4
+
