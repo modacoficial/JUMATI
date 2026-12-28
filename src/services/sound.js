@@ -1,4 +1,3 @@
-import { playRecorded, stopRecordedVoice, cueForModule, cueForText } from './voiceGuide';
 let ctx = null;
 let master = null;
 let timer = null;
@@ -77,7 +76,21 @@ export const unlockAudio = async () => {
       }
     }
 
-    
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.getVoices();
+
+        window.speechSynthesis.onvoiceschanged = () => {
+          try {
+            window.speechSynthesis.getVoices();
+          } catch (error) {
+            console.warn("No se pudieron cargar las voces:", error);
+          }
+        };
+      } catch (error) {
+        console.warn("No se pudieron inicializar las voces:", error);
+      }
+    }
 
     return true;
   } catch (error) {
@@ -97,7 +110,7 @@ export const setSoundEnabled = (value) => {
     stopMusic();
 
     try {
-      stopVoice();
+      window.speechSynthesis?.cancel();
     } catch (error) {
       console.warn("No se pudo detener la voz:", error);
     }
@@ -296,39 +309,303 @@ export const stopMusic = () => {
    VOCES
    ========================================================= */
 
+const femaleHints = [
+  "female",
+  "mujer",
+  "monica",
+  "paulina",
+  "sabina",
+  "helena",
+  "elvira",
+  "dalia",
+  "sofia",
+  "luciana",
+  "maria"
+];
 
-let voiceMusicLevel = null;
-function lowerGuideMusic(){
- try {
-   if (typeof musicGain !== 'undefined' && musicGain && ctx) {
-     voiceMusicLevel = musicGain.gain.value;
-     musicGain.gain.setTargetAtTime(Math.min(voiceMusicLevel, .035), ctx.currentTime, .025);
-   }
- }catch{}
+const maleHints = [
+  "male",
+  "hombre",
+  "jorge",
+  "pablo",
+  "diego",
+  "raul",
+  "carlos",
+  "alvaro",
+  "andres",
+  "mateo"
+];
+
+function chooseVoice(gender) {
+  try {
+    if (!("speechSynthesis" in window)) {
+      return null;
+    }
+
+    return mejorVoz('es-ES') || null;
+
+  } catch (error) {
+    console.warn("Voz no disponible:", error);
+    return null;
+  }
 }
-function restoreGuideMusic(){
- try {
-   if(voiceMusicLevel!==null && typeof musicGain!=='undefined' && musicGain && ctx)
-     { musicGain.gain.cancelScheduledValues(ctx.currentTime); musicGain.gain.setValueAtTime(voiceMusicLevel,ctx.currentTime); }
- }catch{}
- voiceMusicLevel=null;
+
+/* =========================================================
+   HABLAR
+   ========================================================= */
+
+export function speak(
+  text,
+  gender = "nino",
+  { rate = 1.05, pitch } = {}
+) {
+  if (!enabled) return;
+
+  try {
+    if (!("speechSynthesis" in window)) {
+      return;
+    }
+
+    /*
+      Intentamos mantener el AudioContext activo,
+      pero un fallo de Web Audio nunca debe impedir
+      que JUMATI continúe funcionando.
+    */
+    const c = ensure();
+
+    if (c && musicGain) {
+      try {
+        musicGain.gain.setTargetAtTime(
+          0.035,
+          c.currentTime,
+          0.05
+        );
+      } catch (error) {
+        // No interrumpir la voz.
+      }
+    }
+
+    const synthesis = window.speechSynthesis;
+
+    /*
+      Safari/iOS puede quedarse con una locución
+      anterior en cola. La cancelamos antes de hablar.
+    */
+    try {
+      synthesis.cancel(); speechRefs.clear();
+    } catch (error) {
+      console.warn("No se pudo limpiar la cola de voz:", error);
+    }
+
+    const utterance =
+      new SpeechSynthesisUtterance(text);
+
+    utterance.lang = "es-PE";
+    utterance.rate = rate;
+
+    utterance.pitch =
+      pitch ?? 1.1;
+
+    utterance.volume = 1;
+
+    const voice = chooseVoice(gender);
+
+    if (voice) {
+      utterance.voice = voice; utterance.lang = voice.lang;
+    }
+
+    const restoreMusic = () => {
+      try {
+        if (ctx && musicGain) {
+          musicGain.gain.setTargetAtTime(
+            0.14,
+            ctx.currentTime,
+            0.15
+          );
+        }
+      } catch (error) {
+        // No bloquear la aplicación.
+      }
+    };
+
+    utterance.onend = restoreMusic;
+    utterance.onerror = restoreMusic;
+
+    /*
+      Pequeño reinicio para Safari/iOS.
+      Se ejecuta después de cancelar la cola.
+    */
+    try {
+  queueVoice(synthesis, utterance);
+} catch (error) {
+  console.warn('Error de voz:', error);
+  restoreMusic();
 }
-function guide(id){
- if(!isSoundEnabled())return false;
- return playRecorded(id,lowerGuideMusic,restoreGuideMusic);
+
+  } catch (error) {
+    /*
+      La voz nunca debe bloquear la navegación.
+    */
+    console.warn(
+      "Síntesis de voz no disponible:",
+      error
+    );
+  }
 }
-export function stopVoice(){stopRecordedVoice();}
-export const speakModuleInstruction = type => guide(cueForModule(type));
-export function speak(text,gender,options){return guide(cueForText(text));}
-export const speakCorrect = gender => guide('correct');
-export const speakWrong = gender => guide('wrong');
-export const speakPuzzleComplete = gender => guide('puzzlecomplete');
-export const speakMathInstruction = (type,gender,a,b,item) => guide(cueForModule(type));
-export const speakPuzzleInstruction = gender => guide('puzzle');
+
+/* =========================================================
+   MENSAJES DE VOZ
+   ========================================================= */
+
+export const speakCorrect = gender =>
+  speak(
+    [
+      "¡Sí! ¡Muy bien!",
+      "¡Excelente! ¡Lo hiciste genial!",
+      "¡Súper! ¡Respuesta correcta!"
+    ][Math.floor(Math.random() * 3)],
+    gender,
+    { rate: 1.05 }
+  );
+
+export const speakWrong = gender =>
+  speak(
+    "¡Casi! Inténtalo otra vez. ¡Tú puedes!",
+    gender,
+    { rate: 1.05 }
+  );
+
+export const speakPuzzleComplete = gender =>
+  speak(
+    "¡Rompecabezas completado! ¡Lo lograste! ¡Muy bien!",
+    gender,
+    { rate: 1.05 }
+  );
+
+/* =========================================================
+   NÚMEROS Y GRAMÁTICA
+   ========================================================= */
+
+const words = [
+  "cero",
+  "una",
+  "dos",
+  "tres",
+  "cuatro",
+  "cinco",
+  "seis",
+  "siete",
+  "ocho",
+  "nueve",
+  "diez",
+  "once",
+  "doce",
+  "trece",
+  "catorce",
+  "quince",
+  "dieciséis",
+  "diecisiete",
+  "dieciocho",
+  "diecinueve",
+  "veinte"
+];
+
+const num = n =>
+  words[n] ?? String(n);
+
+const quantified = (item, n) => {
+  if (n === 1) {
+    return `${
+      item.gender === "f" ? "una" : "un"
+    } ${item.one}`;
+  }
+
+  return `${num(n)} ${item.many}`;
+};
+
+/* =========================================================
+   INSTRUCCIONES DE MATEMÁTICAS
+   ========================================================= */
+
+export const speakMathInstruction = (
+  type,
+  gender,
+  a,
+  b,
+  item = {
+    one: "dibujo",
+    many: "dibujos",
+    gender: "m"
+  }
+) => {
+  let text;
+
+  if (type === "sum") {
+    text =
+      `Tenemos ${quantified(item, a)}, ` +
+      `más ${quantified(item, b)}. ` +
+      `¿Cuántos ${item.many} tenemos en total?`;
+  }
+
+  else if (type === "sub") {
+    text =
+      `Tenemos ${quantified(item, a)}. ` +
+      `Quitamos ${quantified(item, b)}. ` +
+      `¿Cuántos ${item.many} quedan?`;
+  }
+
+  else if (type === "count") {
+    text =
+      `¿Cuántos ${item.many} hay? ` +
+      `Cuenta con atención.`;
+  }
+
+  else {
+    text =
+      `Mira los números. ` +
+      `${num(a)}, ${num(a + b)}, ${num(a + 2 * b)}. ` +
+      `¿Qué número sigue?`;
+  }
+
+  speak(
+    text,
+    gender,
+    { rate: 1.05 }
+  );
+};
+
+/* =========================================================
+   INSTRUCCIONES DE ROMPECABEZAS
+   ========================================================= */
+
+export const speakPuzzleInstruction = gender =>
+  speak(
+    "¡Arma el dibujo!",
+    gender,
+    { rate: 1.05 }
+  );
+const mejorVoz = lang => {
+  const todas = window.speechSynthesis.getVoices().filter(x => x.lang.toLowerCase().startsWith(lang.slice(0, 2)));
+  // una sola voz femenina; se descartan las voces de hombre conocidas
+  const mujer = /helena|sabina|laura|paulina|m[oó]nica|dalia|elvira|elena|paloma|salom[eé]|camila|zira|samantha|jenny|aria|female|mujer|google/i;
+  const hombre = /pablo|ra[uú]l|jorge|juan|diego|[aá]lvaro|carlos|david|mark|guy|daniel|\bmale/i;
+  const v = todas.filter(x => !hombre.test(x.name));
+  return v.find(x => mujer.test(x.name) && /natural|neural/i.test(x.name)) || v.find(x => mujer.test(x.name)) || v[0] || todas[0];
+};
+
 export const decir = (...frases) => {
- const items=frases.map(f=>Array.isArray(f)?f:[f,'es']);
- const eng=items.find(f=>String(f[1]||'').toLowerCase().startsWith('en'));
- if(eng)return guide(cueForText(eng[0],eng[1]));
- const first=items.find(f=>typeof f[0]==='string'&&f[0].trim());
- return first?guide(cueForText(first[0],first[1])):false;
+  try {
+  const s = window.speechSynthesis;
+  if (!s) return;
+  s.cancel(); speechRefs.clear();
+  frases.forEach(([texto, lang = 'es-ES']) => {
+    const u = new SpeechSynthesisUtterance(texto);
+    const voz = mejorVoz(lang);
+    if (voz) u.voice = voz;
+    u.lang = voz?.lang || lang;
+    u.rate = 1;
+    u.pitch = 1.1;
+    queueVoice(s, u);
+  });
+  } catch (error) { console.warn(error); }
 };

@@ -1,4 +1,3 @@
-import { stopVoice, speakModuleInstruction } from './services/sound';
 import React, { useEffect, useId, useMemo, useState } from 'react';
 
 import {
@@ -185,7 +184,7 @@ function App() {
   const [round, setRound] = useState(0);
   const [extraType, setExtraType] = useState(null);
   const gameLevel = levelForAge(current?.age);
-  const openExtra = type => { setExtraType(type); go('extra'); speakModuleInstruction(type); };
+  const openExtra = type => { setExtraType(type); go('extra'); };
   const rewardExtra = () => {
     if (!current?.user || !extraType) return;
     const p = getProgress(current.user);
@@ -277,7 +276,7 @@ function App() {
       stopMusic();
 
       try {
-        void 0;
+        window.speechSynthesis?.cancel();
       } catch (error) {
         console.warn(error);
       }
@@ -292,8 +291,7 @@ function App() {
      ======================================================= */
 
   const go = async screenName => {
-    stopVoice();
-    try { void 0; } catch (error) { console.warn(error); }
+    try { window.speechSynthesis?.cancel(); } catch (error) { console.warn(error); }
 
     /*
       Primero navegamos.
@@ -637,7 +635,7 @@ function App() {
             ['➕', 'Sumas', '#A8E6A1', () => startGame('sum')],
             ['➖', 'Restas', '#FFC48A', () => startGame('sub')],
             ['🔢', 'Series', '#FFE680', () => startGame('seq')],
-            ['🦜', 'Inglés', '#D4BBFF', () => { go('english'); speakModuleInstruction('english'); }],
+            ['🦜', 'Inglés', '#D4BBFF', () => go('english')],
             ['🧩', 'Puzzles', '#FFB3C7', () => go('puzzles')],
             ...EXTRA_GAMES.slice(0,2).map(m => [m.icon,m.name,m.color,() => openExtra(m.id)])
           ].map(([icon, name, color, open]) => (
@@ -1303,7 +1301,7 @@ function PuzzleGame({
       stopMusic();
 
       try {
-        void 0;
+        window.speechSynthesis?.cancel();
       } catch (error) {
         console.warn(error);
       }
@@ -1926,7 +1924,6 @@ function PuzzleGame({
             <div className="tray">
 
               <div className="puzzle-tools">
-          <button type="button" className="reset-only" onClick={() => speakPuzzleInstruction(gender)} aria-label="Escuchar instrucciones">🔊 Escuchar</button>
 
                 <button
                   type="button"
