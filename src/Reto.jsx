@@ -7,6 +7,7 @@ export default function Reto({ math, tipo, onBack, onRepeat, onNext, onCorrect }
   const { a, b, item } = math;
   const [tocados, setTocados] = useState([]);
   const [ok, setOk] = useState(false);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
   const total = tipo === 'sum' ? a + b : tipo === 'sub' ? a - b : tipo === 'count' ? a : a + 3 * b;
   const cosas = n => n === 1 ? `${item.gender === 'f' ? 'una' : 'un'} ${item.one}` : `${N[n]} ${item.many}`;
   const frase = {
@@ -17,6 +18,8 @@ export default function Reto({ math, tipo, onBack, onRepeat, onNext, onCorrect }
   }[tipo];
 
   const responder = n => {
+    if (ok) return;
+    setSelectedAnswer(n);
     if (n === total) {
       setOk(true); onCorrect();
       decir([`¡Muy bien! ${frase}.`]);
@@ -56,9 +59,16 @@ export default function Reto({ math, tipo, onBack, onRepeat, onNext, onCorrect }
           </div>
         )}
         {ok && <p className="grande">⭐ {total}</p>}
-        {!ok && (
+        {(
           <div className="opciones">
-            {[0, 1, 2].map(k => <button type="button" key={k} onClick={() => responder(inicio + k)}>{inicio + k}</button>)}
+            {[0, 1, 2].map(k => <button type="button" key={k}
+  disabled={ok}
+  aria-pressed={selectedAnswer === inicio+k}
+  className={selectedAnswer === inicio+k
+    ? (ok ? 'respuesta-correcta' : 'respuesta-incorrecta') : ''}
+  onClick={() => responder(inicio+k)}>
+  {inicio+k}
+</button>)}
           </div>
         )}
         {ok && <button type="button" className="btn blue" onClick={onNext}>Siguiente ➜</button>}

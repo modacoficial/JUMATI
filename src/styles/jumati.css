@@ -1386,3 +1386,38 @@ button,
 .figura { display: flex; justify-content: center; width: 100%; background: none; border: 0; cursor: pointer; }
 .figura img { width: min(300px, 100%); aspect-ratio: 1; object-fit: contain; }
 .figura span { width: 260px; height: 260px; border-radius: 50%; border: 6px solid #263B5E; }
+
+
+/* Feedback visual JUMATI */
+.app button {
+  transition: transform .12s, box-shadow .12s, background .15s;
+  touch-action: manipulation;
+}
+.app button:active {
+  transform: translateY(3px) scale(.95);
+  filter: brightness(.92);
+}
+.app button:focus-visible {
+  outline: 4px solid #4D96FF;
+  outline-offset: 3px;
+}
+.app .tarjetas button.on,
+.app .temas button.on,
+.app .fila button.tocado {
+  outline: 4px solid #4D96FF;
+  background: #FFE680;
+  border-radius: 20px;
+}
+.app .opciones button.respuesta-correcta {
+  background: #B9EDBC;
+  border-color: #249A4C;
+  opacity: 1;
+}
+.app .opciones button.respuesta-incorrecta {
+  background: #FFC7C7;
+  border-color: #D94A4A;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app button { transition: none; }
+  .app button:active { transform: none; }
+}

@@ -252,26 +252,12 @@ function App() {
     }
 
 
-    const t = setTimeout(() => {
-
-      try {
-        speakMathInstruction(
-          gameType,
-          current?.gender,
-          math.a,
-          math.b,
-          math.item
-        );
-      } catch (error) {
-        console.warn(error);
-      }
-
-    }, 250);
+    
 
 
     return () => {
 
-      clearTimeout(t);
+      
 
       stopMusic();
 
@@ -424,25 +410,7 @@ function App() {
     });
 
 
-    try {
-
-      await unlockAudio();
-
-      setTimeout(() => {
-
-        speakMathInstruction(
-          gameType,
-          current?.gender,
-          a,
-          b,
-          item
-        );
-
-      }, 100);
-
-    } catch (error) {
-      console.warn(error);
-    }
+    speakMathInstruction(gameType,current?.gender,a,b,item);
   };
 
 
@@ -530,22 +498,14 @@ function App() {
      INICIAR JUEGO
      ======================================================= */
 
-  const startGame = async type => {
+  const startGame = type => {
     setCounted([]);
-
-    try {
-      await unlockAudio();
-    } catch (error) {
-      console.warn(error);
-    }
-
     setGameType(type);
-
-    setMath(
-      initialChallenge(type)
-    );
-
+    const challenge = initialChallenge(type);
+    setMath(challenge);
     go('math');
+    speakMathInstruction(type,current?.gender,
+      challenge.a,challenge.b,challenge.item);
   };
 
 
@@ -584,8 +544,8 @@ function App() {
         <div className="mascota"><Leon /></div>
         <button type="button" className="btn jugar" onClick={() => {
           const hay = getUsers().length > 0;
-          decir([hay ? '¡Hola! ¿Quién eres?' : '¡Hola! ¿Eres niño o niña?']);
           go(hay ? 'who' : 'register');
+          decir([hay ? '¡Hola! ¿Quién eres?' : '¡Hola! ¿Eres niño o niña?']);
         }}>▶ ¡JUGAR!</button>
       </div>
     );
@@ -599,7 +559,7 @@ function App() {
         <h1>¿Quién eres?</h1>
         <div className="tarjetas">
           {getUsers().map(u => (
-            <button type="button" key={u.user} onClick={() => { decir([`¡Hola, ${u.name}!`]); entrar(u); }}>
+            <button type="button" key={u.user} onClick={() => { entrar(u); decir([`¡Hola, ${u.name}!`]); }}>
               <Cara nina={u.gender === 'nina'} /><small>{u.name}</small>
             </button>
           ))}

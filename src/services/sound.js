@@ -8,6 +8,19 @@ let musicGain = null;
    AUDIO SEGURO - PC / ANDROID / IPHONE / IPAD
    ========================================================= */
 
+const speechRefs = new Set();
+
+function queueVoice(s, u) {
+  speechRefs.add(u);
+  u.addEventListener('end', () => speechRefs.delete(u), {once:true});
+  u.addEventListener('error', e => {
+    speechRefs.delete(u);
+    console.warn('Error de sintesis:', e.error);
+  }, {once:true});
+  if (s.paused) s.resume();
+  s.speak(u);
+}
+
 const ensure = () => {
   if (!enabled) return null;
 
@@ -379,7 +392,7 @@ export function speak(
       anterior en cola. La cancelamos antes de hablar.
     */
     try {
-      synthesis.cancel();
+      synthesis.cancel(); speechRefs.clear();
     } catch (error) {
       console.warn("No se pudo limpiar la cola de voz:", error);
     }
@@ -398,7 +411,7 @@ export function speak(
     const voice = chooseVoice(gender);
 
     if (voice) {
-      utterance.voice = voice;
+      utterance.voice = voice; utterance.lang = voice.lang;
     }
 
     const restoreMusic = () => {
@@ -422,18 +435,12 @@ export function speak(
       Pequeño reinicio para Safari/iOS.
       Se ejecuta después de cancelar la cola.
     */
-    setTimeout(() => {
-      try {
-        synthesis.speak(utterance);
-      } catch (error) {
-        console.warn(
-          "Safari no pudo reproducir la voz:",
-          error
-        );
-
-        restoreMusic();
-      }
-    }, 40);
+    try {
+  queueVoice(synthesis, utterance);
+} catch (error) {
+  console.warn('Error de voz:', error);
+  restoreMusic();
+}
 
   } catch (error) {
     /*
@@ -590,7 +597,7 @@ export const decir = (...frases) => {
   try {
   const s = window.speechSynthesis;
   if (!s) return;
-  s.cancel();
+  s.cancel(); speechRefs.clear();
   frases.forEach(([texto, lang = 'es-ES']) => {
     const u = new SpeechSynthesisUtterance(texto);
     const voz = mejorVoz(lang);
@@ -598,7 +605,7 @@ export const decir = (...frases) => {
     u.lang = voz?.lang || lang;
     u.rate = 1;
     u.pitch = 1.1;
-    s.speak(u);
+    queueVoice(s, u);
   });
   } catch (error) { console.warn(error); }
 };
