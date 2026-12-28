@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostico de audio JUMATI</title>
+<style>
+body{font-family:Arial;padding:24px;background:#EAF6FF;color:#263B5E}
+button{display:block;width:100%;padding:18px;margin:15px 0;
+border:0;border-radius:15px;background:#4D96FF;color:white;font-size:18px}
+p{background:white;padding:15px;border-radius:12px}
+</style>
+</head>
+<body>
+<h2>Pruebas de audio JUMATI</h2>
+
+<button onclick="archivo()">1. Probar archivo de audio</button>
+<button onclick="motor()">2. Probar Web Audio</button>
+<button onclick="voz()">3. Probar voz del navegador</button>
+
+<audio id="audio" src="diagnostico.wav" controls preload="auto"></audio>
+<p id="estado">Selecciona una prueba.</p>
+
+<script>
+const estado = document.getElementById('estado');
+let utterance;
+
+function archivo(){
+  const audio=document.getElementById('audio');
+  audio.currentTime=0;
+  audio.play().then(()=>{
+    estado.textContent='Archivo en reproduccion.';
+  }).catch(e=>{
+    estado.textContent='Error de archivo: '+e.message;
+  });
+}
+
+async function motor(){
+  try {
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) throw new Error('Web Audio no disponible');
+    const ctx=new AC();
+    await ctx.resume();
+    const o=ctx.createOscillator();
+    const g=ctx.createGain();
+    o.frequency.value=440;
+    g.gain.value=.2;
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime+1);
+    estado.textContent='Web Audio: '+ctx.state;
+  } catch(e){
+    estado.textContent='Error: '+e.message;
+  }
+}
+
+function voz(){
+  if(!window.speechSynthesis ||
+     typeof SpeechSynthesisUtterance!=='function'){
+    estado.textContent='Sintesis de voz no disponible.';
+    return;
+  }
+  utterance=new SpeechSynthesisUtterance(
+    'Hola, esta es una prueba de voz de Jumati.'
+  );
+  utterance.lang='es-ES';
+  utterance.onstart=()=>estado.textContent='Voz iniciada.';
+  utterance.onerror=e=>estado.textContent='Error de voz: '+e.error;
+  window.speechSynthesis.speak(utterance);
+}
+</script>
+</body>
+</html>
