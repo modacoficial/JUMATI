@@ -602,7 +602,7 @@ function App() {
         <button type="button" className="back" aria-label="Volver a perfiles" onClick={() => go('who')}>&#8592;</button>
         <Logo />
         <div className="profile">
-          <span>{current?.avatar}</span>
+          
           <div><b>¡Hola, {current?.name}!</b></div>
           <strong>⭐ {progress.stars}</strong>
         </div>
