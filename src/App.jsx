@@ -36,6 +36,7 @@ import {
 } from './services/sound';
 import English from './English';
 import Reto from './Reto';
+import ExtraGames, { EXTRA_GAMES, LEVEL_LABELS, levelForAge, ExtraProgress } from './ExtraGames';
 import { Leon, Cara } from './Dibujos';
 import { decir } from './services/sound';
 
@@ -179,6 +180,18 @@ function App() {
   const [counted, setCounted] = useState([]);
   const [gain, setGain] = useState(0);
   const [round, setRound] = useState(0);
+  const [extraType, setExtraType] = useState(null);
+  const [chosenLevel, setChosenLevel] = useState(null);
+  const gameLevel = chosenLevel ?? levelForAge(current?.age);
+  const openExtra = type => { setExtraType(type); go('extra'); };
+  const rewardExtra = () => {
+    if (!current?.user || !extraType) return;
+    const p = getProgress(current.user);
+    p.stars = (Number(p.stars) || 0) + 1;
+    if (['count','sum','sub','seq','multiply','divide'].includes(extraType)) p.mathCorrect = (Number(p.mathCorrect) || 0) + 1;
+    p.extraGames = { ...(p.extraGames || {}), [extraType]: (Number(p.extraGames?.[extraType]) || 0) + 1 };
+    saveProgress(current.user, p);
+  };
 
 
   const progress = current
@@ -297,6 +310,7 @@ function App() {
 
 
   const entrar = u => {
+    setChosenLevel(null);
     localStorage.removeItem('jumati_remember');
     login(u.user, u.password);
     setCurrent(u);
@@ -399,15 +413,13 @@ function App() {
     }
 
 
-    setMath({
-      a,
-      b,
-      op,
-      answer: '',
-      feedback: '',
-      item,
-      locked: false
-    });
+    if (gameLevel === 0) {
+      if (gameType === 'count') { a = 1 + Math.floor(Math.random()*5); b = 0; }
+      else if (gameType === 'seq') { a = 1 + Math.floor(Math.random()*3); b = 1; }
+      else if (gameType === 'sub') { a = 2 + Math.floor(Math.random()*3); b = 1; }
+      else { a = 1 + Math.floor(Math.random()*3); b = 1 + Math.floor(Math.random()*2); }
+    }
+    setMath({ a, b, op, answer: '', feedback: '', item, locked: false });
 
 
     speakMathInstruction(gameType,current?.gender,a,b,item);
@@ -499,6 +511,8 @@ function App() {
      ======================================================= */
 
   const startGame = type => {
+    // Los juegos matematicos originales se mantienen para Inicial.
+    if (gameLevel >= 2) { openExtra(type); return; }
     setCounted([]);
     setGameType(type);
     const challenge = initialChallenge(type);
@@ -587,7 +601,7 @@ function App() {
           <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
           <label>Edad</label>
           <select value={form.age} onChange={e => setForm({ ...form, age: e.target.value })}>
-            <option>4</option><option>5</option><option>6</option>
+            {Array.from({ length: 8 }, (_, i) => String(i + 3)).map(age => <option key={age} value={age}>{age} años</option>)}
           </select>
           {msg && <div className="error">{msg}</div>}
           <button type="submit" className="btn jugar">¡Vamos!</button>
@@ -598,7 +612,7 @@ function App() {
 
   if (screen === 'menu') {
     return shell(
-      <div className="center">
+      <div className="center jumati-expanded-menu">
         <button type="button" className="back" aria-label="Volver a perfiles" onClick={() => go('who')}>&#8592;</button>
         <Logo />
         <div className="profile">
@@ -606,16 +620,32 @@ function App() {
           <div><b>¡Hola, {current?.name}!</b></div>
           <strong>⭐ {progress.stars}</strong>
         </div>
+        <label className="jx-level-picker">
+          <span>Mi nivel</span>
+          <select value={gameLevel} onChange={e => setChosenLevel(Number(e.target.value))} aria-label="Nivel de aprendizaje">
+            {LEVEL_LABELS.map((label, i) => <option key={label} value={i}>{label}</option>)}
+          </select>
+        </label>
+        <h2 className="jx-section-title">🎮 Juguemos</h2>
         <div className="islas">
           {[['🍎', 'Contar', '#8FD0FF', () => startGame('count')],
             ['➕', 'Sumas', '#A8E6A1', () => startGame('sum')],
             ['➖', 'Restas', '#FFC48A', () => startGame('sub')],
             ['🔢', 'Series', '#FFE680', () => startGame('seq')],
             ['🦜', 'Inglés', '#D4BBFF', () => go('english')],
-            ['🧩', 'Puzzles', '#FFB3C7', () => go('puzzles')]
+            ['🧩', 'Puzzles', '#FFB3C7', () => go('puzzles')],
+            ...EXTRA_GAMES.slice(0,3).map(m => [m.icon,m.name,m.color,() => openExtra(m.id)])
           ].map(([icon, name, color, open]) => (
-            <button type="button" key={name} style={{ background: color }} onClick={() => { open(); }}>
+            <button type="button" key={name} style={{ background: color }} onClick={open}>
               <span>{icon}</span>{name}
+            </button>
+          ))}
+        </div>
+        <h2 className="jx-section-title">🌟 Más para aprender</h2>
+        <div className="islas">
+          {EXTRA_GAMES.slice(3).map(m => (
+            <button type="button" key={m.id} style={{background:m.color}} onClick={() => openExtra(m.id)}>
+              <span>{m.icon}</span>{m.name}
             </button>
           ))}
         </div>
@@ -626,6 +656,11 @@ function App() {
         </div>
       </div>
     );
+  }
+
+  if (screen === 'extra') {
+    return shell(<ExtraGames key={extraType+'-'+gameLevel} type={extraType} level={gameLevel}
+      onBack={() => go('menu')} onReward={rewardExtra} />);
   }
 
   if (screen === 'english') {
@@ -1200,11 +1235,9 @@ function App() {
             />
           </div>
 
-          <small>
-            {puzPct}%
-          </small>
-
+          <small>{puzPct}%</small>
         </div>
+        <ExtraProgress counts={progress.extraGames} />
 
       </div>
     );

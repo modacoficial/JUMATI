@@ -1,0 +1,54 @@
+/* JUMATI: extension de seis juegos, responsive y sin dependencias externas. */
+.app .jumati-expanded-menu { max-width: 720px; }
+.app .jumati-expanded-menu .logo { margin-bottom: 14px; }
+.app .jumati-expanded-menu .profile { margin: 10px auto 14px; }
+.app .jumati-expanded-menu .profile div { min-width: 0; overflow-wrap: anywhere; }
+.app .jx-level-picker { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border:2px solid #fff; border-radius:18px; background:#ffffffcf; padding:9px 12px; font-weight:800; text-align:left; }
+.app .jx-level-picker select { flex:1; min-width:180px; max-width:100%; border:2px solid #9bc9f5; background:#fff; color:#263B5E; border-radius:13px; font-size:16px; min-height:44px; padding:7px; }
+.app .jx-section-title { margin:22px 0 10px; text-align:left; font-size:clamp(19px, 4vw, 24px); }
+.app .jumati-expanded-menu .islas { grid-template-columns:repeat(3,minmax(0,1fr)); margin:8px 0 16px; gap:12px; }
+.app .jumati-expanded-menu .islas button { min-width:0; min-height:105px; border-radius:22px; font-size:clamp(14px,3vw,19px); overflow-wrap:anywhere; padding:8px 3px; }
+.app .jumati-expanded-menu .islas span { font-size:clamp(29px,7vw,43px); margin-bottom:3px; }
+.app .jumati-expanded-menu .temas { padding-bottom: max(12px,env(safe-area-inset-bottom)); }
+.app .jx-title { font-size:clamp(23px,6vw,35px); margin:0 0 4px; overflow-wrap:anywhere; }
+.app .jx-level-caption { margin:0 0 16px; font-weight:800; color:#445b79; }
+.app .jx-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 auto 12px; max-width:560px; }
+.app .jx-small { min-height:44px; border:3px solid white; border-radius:20px; background:#FFD93D; color:#263B5E; padding:8px 14px; font-weight:900; box-shadow:0 4px 0 #263b5e1f; }
+.app .jx-toolbar strong { border-radius:14px; background:#fff9d6; padding:10px 14px; font-size:18px; }
+.app .jx-card { border:4px solid white; border-radius:26px; background:#fffffff0; padding:clamp(14px,4vw,25px); max-width:560px; margin:auto; box-shadow:0 9px 22px #263b5e1f; }
+.app .jx-question { font-size:clamp(20px,5vw,29px); line-height:1.35; margin:6px auto 16px; overflow-wrap:anywhere; }
+.app .jx-visual { font-size:clamp(60px,18vw,100px); line-height:1.2; margin:8px auto 18px; }
+.app .jx-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0; }
+.app .jx-option { min-width:0; min-height:66px; background:#ECF5FF; border:3px solid #9AC6F4; border-radius:18px; color:#263B5E; font-size:clamp(16px,4vw,21px); font-weight:900; padding:10px 5px; box-shadow:0 4px 0 #263b5e19; overflow-wrap:anywhere; }
+.app .jx-option.jx-right { border-color:#23964b; background:#B9EDBC; opacity:1; }
+.app .jx-option.jx-wrong { border-color:#D94A4A; background:#FFC7C7; }
+.app .jx-option:disabled:not(.jx-right) { opacity:.7; }
+.app .jx-feedback { min-height:1.5em; margin:12px 0; font-weight:900; color:#914044; }
+.app .jx-feedback.positive { color:#248542; }
+.app .jx-groups,.app .jx-apples { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:12px 0; }
+.app .jx-group { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2px; border:2px dashed #7AB5E6; padding:7px; border-radius:15px; background:#F3F9FF; max-width:100%; font-size:clamp(23px,6vw,31px); }
+.app .jx-group.basket { min-width:52px; }
+.app .jx-apples span { font-size:clamp(19px,5vw,27px); }
+.app .jx-memory { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin:14px 0; }
+.app .jx-memory-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.app .jx-memory-card { aspect-ratio:1/1; min-height:48px; width:100%; position:relative; border:3px solid #fff; border-radius:17px; color:#fff; background:#589CE9; box-shadow:0 4px 0 #3168AB42; font-size:clamp(24px,8vw,40px); font-weight:900; padding:0; line-height:1; }
+.app .jx-memory-card.jx-revealed { background:#FFF0B4;color:#263B5E;border-color:#E2A830; }
+.app .jx-memory-card.jx-match { background:#B9EDBC;color:#263B5E;border-color:#23964b;opacity:1; }
+.app .jx-memory-card small { position:absolute;right:4px;bottom:3px;font-size:14px;color:#238442; }
+.app .jx-memory-stats { display:flex; justify-content:space-between; gap:5px; font-size:14px; margin:12px 0; }
+.app .jx-progress { margin-top:18px; }
+.app .jx-progress-row { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:14px; border-bottom:1px solid #D7E5F0; padding:11px 0; text-align:left; }
+.app .jx-progress-row:last-child { border-bottom:0; }
+@media(max-width:550px) {
+ .app .jumati-expanded-menu .islas { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+ .app .jumati-expanded-menu .islas button { min-height:88px; }
+ .app .jx-level-picker { flex-direction:column; align-items:stretch; }
+ .app .jx-level-picker select { min-width:0; }
+ .app .jx-options { gap:8px; }
+}
+@media(max-width:360px) {
+ .app .jx-memory { gap:5px; }
+ .app .jx-memory-card { border-radius:10px; min-height:44px; }
+ .app .jx-options { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce) { .app .jx-card *, .app .jumati-expanded-menu * { transition:none; } }
