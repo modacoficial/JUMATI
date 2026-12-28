@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { decir, wrongSound } from './services/sound';
+import { Visual } from './Visual';
 
 const N = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece'];
 
@@ -32,13 +33,13 @@ export default function Reto({ math, tipo, onBack, onRepeat, onNext, onCorrect }
   const grupo = (desde, cuantos) => (
     <div className="fila">
       {Array.from({ length: cuantos }, (_, k) => desde + k).map(i => (
-        <button type="button" key={i}
+        <button type="button" key={i} aria-label={item.one+" "+(i+1)} aria-pressed={tocados.includes(i)}
           className={ok && tipo === 'sub' && i >= total ? 'fuera' : tocados.includes(i) ? 'tocado' : ''}
           onClick={() => {
             if (tocados.includes(i)) return;
             setTocados([...tocados, i]);
             decir([N[tocados.length + 1]]);
-          }}>{item.icon}</button>
+          }}><Visual symbol={item.icon} alt="" /></button>
       ))}
     </div>
   );

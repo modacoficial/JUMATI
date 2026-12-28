@@ -1,0 +1,51 @@
+/* JUMATI: dibujos originales locales y navegación inferior. */
+.app .jx-nav-screen { padding-bottom:calc(100px + env(safe-area-inset-bottom,0px)); }
+.app .jv-nav { position:fixed; bottom:0; z-index:30; left:50%; transform:translateX(-50%);
+ width:min(100%,700px); background:#ffffff; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:6px; padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px)); border:1px solid #dce9f4;
+ border-radius:22px 22px 0 0; box-shadow:0 -5px 24px #263b5e23; }
+.app .jv-nav button { min-height:57px; display:grid; place-items:center; align-content:center; gap:3px; border:0;
+ border-radius:14px; background:transparent; color:#466381; font-size:13px; font-weight:900; padding:5px 3px; touch-action:manipulation; }
+.app .jv-nav button span { display:block; font-size:23px;line-height:1.1; }
+.app .jv-nav button[aria-current="page"] { background:#DCEBFF; color:#2566BE; }
+.app .jv-nav button:active { background:#dcecff; transform:scale(.96); }
+.app .jv-nav .jv-exit { color:#60738d; }
+.app .jv-picture { display:inline-block; object-fit:contain; vertical-align:middle; width:1.15em; height:1.15em; border-radius:9px; background:#fff; -webkit-user-drag:none; user-select:none; }
+.app .jv-fallback { display:inline-block; vertical-align:middle; }
+.app .fila .jv-picture { width:clamp(39px,10vw,62px);height:clamp(39px,10vw,62px);padding:2px; border-radius:9px; }
+.app .fila .tocado .jv-picture { outline:3px solid #FFD93D; }
+.app .jx-visual .jv-picture { width:min(200px,65vw);height:min(200px,65vw);padding:4px; }
+.app .jx-group .jv-picture,.app .jx-apples .jv-picture { width:clamp(30px,8vw,44px);height:clamp(30px,8vw,44px);padding:2px; }
+.app .jx-group.basket .jv-picture { width:54px;height:54px; }
+.app .jx-memory-card .jv-picture { width:91%; height:91%; object-fit:contain; background:#fff; border-radius:10px; }
+.app .puzzle-grid .jv-puzzle-cover { width:100%; aspect-ratio:10/7; object-fit:cover; display:block; border-radius:12px; margin-bottom:7px; background:#ecf7ff; }
+.app .puzzle-grid button { overflow:hidden; }
+.app .jv-english { max-width:600px; }
+.app .jv-english-tabs,.app .jv-mode { display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto; }
+.app .jv-english-tabs button,.app .jv-mode button { color:#263B5E; min-height:44px; border:2px solid #fff; border-radius:15px; font-size:15px; font-weight:900; background:#fff; padding:8px 10px;box-shadow:0 3px 0 #263b5e15; }
+.app .jv-english-tabs button.active,.app .jv-mode button.active { background:#DCEBFF; border-color:#4D96FF; }
+.app .jv-ficha,.app .jv-quiz { margin:14px auto; min-height:0; padding:clamp(15px,4vw,25px); }
+.app .jv-figure { width:100%; display:grid;place-items:center;border:0;background:white;border-radius:20px; padding:0; }
+.app .jv-english-art { width:min(290px,100%);height:min(290px,65vw); aspect-ratio:1; }
+.app .jv-word { font-size:clamp(25px,7vw,45px); font-weight:900; margin:10px 0 0; overflow-wrap:anywhere; }
+.app .jv-translation { font-size:clamp(17px,4.5vw,23px);color:#526a86;font-weight:700;margin:4px 0; }
+.app .jv-position { color:#71849b;font-size:14px;font-weight:700;margin:9px 0 0; }
+.app .jv-english-controls { display:flex;justify-content:center;gap:12px; }
+.app .jv-english-controls button { min-width:60px;min-height:54px;border:3px solid white;background:#DCEBFF; color:#315a8f;font-size:26px;font-weight:900; border-radius:18px;box-shadow:0 4px 0 #263b5e22; }
+.app .jv-english-controls .listen { background:#FFE680; }
+.app .jv-quiz-head { display:flex;justify-content:space-between;align-items:center;gap:8px; }
+.app .jv-quiz h2 { font-size:clamp(18px,5vw,24px); }
+.app .jv-quiz-options { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0; }
+.app .jv-quiz-options button { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:100px; border:3px solid #a6d0f6;background:#fff;border-radius:16px;padding:6px;color:#263b5e;font-weight:900;font-size:clamp(11px,3vw,15px);overflow-wrap:anywhere; }
+.app .jv-quiz-options button.right { background:#B9EDBC;border-color:#249A4C;opacity:1; }
+.app .jv-quiz-options button.wrong { background:#FFC7C7;border-color:#D94A4A; }
+.app .jv-quiz-options button:disabled:not(.right) { opacity:.7; }
+.app .jv-english-small { width:100%;height:auto;aspect-ratio:1; }
+.app .jv-color { display:block; width:min(250px,65vw); aspect-ratio:1; border:4px solid #b3c2d3; border-radius:50%; margin:10px auto; }
+.app .jv-color.small { width:100%;max-width:90px;border-width:2px; }
+@media(max-width:360px){.app .jv-quiz-options{gap:5px}.app .jv-quiz-options button{padding:4px}.app .jv-nav{padding-left:7px;padding-right:7px}}
+@media(prefers-reduced-motion:reduce){.app .jv-nav button{transition:none}.app .jv-nav button:active{transform:none}}
+/* Mascota y avatares del registro, sin fotografías personales. */
+.app .mascota .jv-mascot { width:min(310px,76vw);height:min(310px,76vw); border-radius:22px; mix-blend-mode:multiply; background:transparent; display:block;margin:auto; }
+.app .tarjetas .jv-avatar { width:min(107px,100%);height:min(107px,30vw);border-radius:18px;object-fit:contain;display:block;margin:3px auto; }
+.app .tarjetas button { overflow:hidden; }

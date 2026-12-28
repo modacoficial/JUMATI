@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { decir, clickSound, correctSound, wrongSound, winSound } from './services/sound';
 import './styles/jumati-extra.css';
+import { Visual } from './Visual';
 
 export const LEVEL_LABELS = [
   'Explorador · 3 a 4 años',
@@ -241,15 +242,15 @@ function Quiz({type,level,onReward}) {
       </div>
       <div className="jx-card">
         <h2 className="jx-question">{q.prompt}</h2>
-        {q.visual && <div className="jx-visual" aria-hidden="true">{q.visual}</div>}
+        {q.visual && <div className="jx-visual" aria-hidden="true"><Visual symbol={q.visual} /></div>}
         {q.groups && (q.groups.reveal ? (
           <div className="jx-groups" aria-label={'Grupos de manzanas'}>
-            {Array.from({length:q.groups.a},(_,i)=><div className="jx-group" key={i}>{Array.from({length:q.groups.b},(_,j)=><span key={j}>🍎</span>)}</div>)}
+            {Array.from({length:q.groups.a},(_,i)=><div className="jx-group" key={i}>{Array.from({length:q.groups.b},(_,j)=><Visual key={j} symbol="🍎" />)}</div>)}
           </div>
         ) : (
           <>
-            <div className="jx-apples" aria-label={q.total+' manzanas'}>{Array.from({length:q.total},(_,i)=><span key={i}>🍎</span>)}</div>
-            <div className="jx-groups" aria-label={q.groups.a+' cestas'}>{Array.from({length:q.groups.a},(_,i)=><div className="jx-group basket" key={i}>🧺</div>)}</div>
+            <div className="jx-apples" aria-label={q.total+' manzanas'}>{Array.from({length:q.total},(_,i)=><Visual key={i} symbol="🍎" />)}</div>
+            <div className="jx-groups" aria-label={q.groups.a+' cestas'}>{Array.from({length:q.groups.a},(_,i)=><div className="jx-group basket" key={i}><Visual symbol="🧺" /></div>)}</div>
           </>
         ))}
         <div className="jx-options">
@@ -330,7 +331,7 @@ function Memory({level,onReward}) {
             return <button type="button" key={card.id} className={'jx-memory-card '+(found?'jx-match':revealed?'jx-revealed':'')}
               aria-label={'Tarjeta '+(i+1)+(revealed?': '+card.label:' sin descubrir')}
               aria-pressed={revealed} disabled={found||done||open.length===2} onClick={()=>flip(i)}>
-              {revealed?card.face:'?'}{found && <small>✓</small>}
+              {revealed?<Visual symbol={card.face} />:'?'}{found && <small>✓</small>}
             </button>;
           })}
         </div>
@@ -344,6 +345,7 @@ function Memory({level,onReward}) {
 export function ExtraProgress({counts={}}) {
  return <div className="progress-card jx-progress">
     <h2>Más juegos</h2>
+    <div className="jx-progress-row"><span>🦜 Inglés (adivina)</span><b>{Number(counts?.english||0)} aciertos</b></div>
     {EXTRA_GAMES.map(m=><div className="jx-progress-row" key={m.id}><span>{m.icon} {m.name}</span><b>{Number(counts?.[m.id]||0)} {m.id==='memory'?'partidas':'aciertos'}</b></div>)}
   </div>;
 }

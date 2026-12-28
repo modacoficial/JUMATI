@@ -1,0 +1,1024 @@
+[
+  {
+    "id": "welcome",
+    "text": "¡Hola! ¡Bienvenido a Yumati! Vamos a jugar.",
+    "lang": "es",
+    "key": "¡Hola! ¡Bienvenido a Yumati! Vamos a jugar.",
+    "duration": 4.067
+  },
+  {
+    "id": "who",
+    "text": "¡Hola! Elige tu nombre para comenzar.",
+    "lang": "es",
+    "key": "¡Hola! Elige tu nombre para comenzar.",
+    "duration": 3.629
+  },
+  {
+    "id": "register",
+    "text": "Elige tu perfil y vamos a aprender.",
+    "lang": "es",
+    "key": "Elige tu perfil y vamos a aprender.",
+    "duration": 4.003
+  },
+  {
+    "id": "boy",
+    "text": "Niño.",
+    "lang": "es",
+    "key": "Niño.",
+    "duration": 2.235
+  },
+  {
+    "id": "girl",
+    "text": "Niña.",
+    "lang": "es",
+    "key": "Niña.",
+    "duration": 2.301
+  },
+  {
+    "id": "correct",
+    "text": "¡Muy bien! ¡Lo hiciste genial!",
+    "lang": "es",
+    "key": "¡Muy bien! ¡Lo hiciste genial!",
+    "duration": 3.106
+  },
+  {
+    "id": "wrong",
+    "text": "¡Casi! Inténtalo otra vez, tú puedes.",
+    "lang": "es",
+    "key": "¡Casi! Inténtalo otra vez, tú puedes.",
+    "duration": 3.647
+  },
+  {
+    "id": "puzzle",
+    "text": "Elige una pieza y busca su lugar en el dibujo.",
+    "lang": "es",
+    "key": "Elige una pieza y busca su lugar en el dibujo.",
+    "duration": 5.53
+  },
+  {
+    "id": "puzzlecomplete",
+    "text": "¡Lo lograste! ¡Completaste el rompecabezas!",
+    "lang": "es",
+    "key": "¡Lo lograste! ¡Completaste el rompecabezas!",
+    "duration": 3.344
+  },
+  {
+    "id": "piece",
+    "text": "¡Muy bien! Ahora busca su lugar.",
+    "lang": "es",
+    "key": "¡Muy bien! Ahora busca su lugar.",
+    "duration": 3.696
+  },
+  {
+    "id": "count",
+    "text": "Cuenta los dibujos con atención y elige cuántos hay.",
+    "lang": "es",
+    "key": "Cuenta los dibujos con atención y elige cuántos hay.",
+    "duration": 4.918
+  },
+  {
+    "id": "sum",
+    "text": "Junta los grupos. ¿Cuántos hay en total?",
+    "lang": "es",
+    "key": "Junta los grupos. ¿Cuántos hay en total?",
+    "duration": 4.101
+  },
+  {
+    "id": "sub",
+    "text": "Mira cuántos objetos quitamos. ¿Cuántos quedan?",
+    "lang": "es",
+    "key": "Mira cuántos objetos quitamos. ¿Cuántos quedan?",
+    "duration": 3.738
+  },
+  {
+    "id": "seq",
+    "text": "Mira la secuencia. ¿Qué número sigue?",
+    "lang": "es",
+    "key": "Mira la secuencia. ¿Qué número sigue?",
+    "duration": 3.596
+  },
+  {
+    "id": "multiply",
+    "text": "Cuenta los grupos y resuelve la multiplicación.",
+    "lang": "es",
+    "key": "Cuenta los grupos y resuelve la multiplicación.",
+    "duration": 3.996
+  },
+  {
+    "id": "divide",
+    "text": "Reparte en partes iguales. ¿Cuántos hay en cada grupo?",
+    "lang": "es",
+    "key": "Reparte en partes iguales. ¿Cuántos hay en cada grupo?",
+    "duration": 5.039
+  },
+  {
+    "id": "memory",
+    "text": "Voltea dos tarjetas y encuentra las parejas iguales.",
+    "lang": "es",
+    "key": "Voltea dos tarjetas y encuentra las parejas iguales.",
+    "duration": 4.531
+  },
+  {
+    "id": "words",
+    "text": "Observa el dibujo y selecciona la respuesta correcta.",
+    "lang": "es",
+    "key": "Observa el dibujo y selecciona la respuesta correcta.",
+    "duration": 4.53
+  },
+  {
+    "id": "animals",
+    "text": "Observa el animal y elige la respuesta correcta.",
+    "lang": "es",
+    "key": "Observa el animal y elige la respuesta correcta.",
+    "duration": 4.556
+  },
+  {
+    "id": "body",
+    "text": "Explora el cuerpo humano y elige la respuesta correcta.",
+    "lang": "es",
+    "key": "Explora el cuerpo humano y elige la respuesta correcta.",
+    "duration": 4.977
+  },
+  {
+    "id": "english",
+    "text": "Escucha la palabra en inglés y busca su dibujo.",
+    "lang": "es",
+    "key": "Escucha la palabra en inglés y busca su dibujo.",
+    "duration": 4.963
+  },
+  {
+    "id": "generic",
+    "text": "Observa el reto y selecciona la respuesta correcta.",
+    "lang": "es",
+    "key": "Observa el reto y selecciona la respuesta correcta.",
+    "duration": 4.569
+  },
+  {
+    "id": "start",
+    "text": "¡Vamos a aprender!",
+    "lang": "es",
+    "key": "¡Vamos a aprender!",
+    "duration": 2.422
+  },
+  {
+    "id": "number-0",
+    "text": "Cero",
+    "lang": "es",
+    "key": "Cero",
+    "duration": 0.846
+  },
+  {
+    "id": "number-1",
+    "text": "Uno",
+    "lang": "es",
+    "key": "Uno",
+    "duration": 0.819
+  },
+  {
+    "id": "number-2",
+    "text": "Dos",
+    "lang": "es",
+    "key": "Dos",
+    "duration": 0.817
+  },
+  {
+    "id": "number-3",
+    "text": "Tres",
+    "lang": "es",
+    "key": "Tres",
+    "duration": 0.749
+  },
+  {
+    "id": "number-4",
+    "text": "Cuatro",
+    "lang": "es",
+    "key": "Cuatro",
+    "duration": 0.826
+  },
+  {
+    "id": "number-5",
+    "text": "Cinco",
+    "lang": "es",
+    "key": "Cinco",
+    "duration": 1.513
+  },
+  {
+    "id": "number-6",
+    "text": "Seis",
+    "lang": "es",
+    "key": "Seis",
+    "duration": 1.594
+  },
+  {
+    "id": "number-7",
+    "text": "Siete",
+    "lang": "es",
+    "key": "Siete",
+    "duration": 1.556
+  },
+  {
+    "id": "number-8",
+    "text": "Ocho",
+    "lang": "es",
+    "key": "Ocho",
+    "duration": 1.537
+  },
+  {
+    "id": "number-9",
+    "text": "Nueve",
+    "lang": "es",
+    "key": "Nueve",
+    "duration": 1.535
+  },
+  {
+    "id": "number-10",
+    "text": "Diez",
+    "lang": "es",
+    "key": "Diez",
+    "duration": 1.649
+  },
+  {
+    "id": "number-11",
+    "text": "Once",
+    "lang": "es",
+    "key": "Once",
+    "duration": 1.604
+  },
+  {
+    "id": "number-12",
+    "text": "Doce",
+    "lang": "es",
+    "key": "Doce",
+    "duration": 1.548
+  },
+  {
+    "id": "number-13",
+    "text": "Trece",
+    "lang": "es",
+    "key": "Trece",
+    "duration": 1.523
+  },
+  {
+    "id": "number-14",
+    "text": "Catorce",
+    "lang": "es",
+    "key": "Catorce",
+    "duration": 1.535
+  },
+  {
+    "id": "number-15",
+    "text": "Quince",
+    "lang": "es",
+    "key": "Quince",
+    "duration": 1.555
+  },
+  {
+    "id": "number-16",
+    "text": "Dieciséis",
+    "lang": "es",
+    "key": "Dieciséis",
+    "duration": 1.518
+  },
+  {
+    "id": "number-17",
+    "text": "Diecisiete",
+    "lang": "es",
+    "key": "Diecisiete",
+    "duration": 1.567
+  },
+  {
+    "id": "number-18",
+    "text": "Dieciocho",
+    "lang": "es",
+    "key": "Dieciocho",
+    "duration": 1.531
+  },
+  {
+    "id": "number-19",
+    "text": "Diecinueve",
+    "lang": "es",
+    "key": "Diecinueve",
+    "duration": 1.594
+  },
+  {
+    "id": "number-20",
+    "text": "Veinte",
+    "lang": "es",
+    "key": "Veinte",
+    "duration": 1.584
+  },
+  {
+    "id": "en-lion",
+    "text": "lion",
+    "lang": "en",
+    "key": "lion",
+    "duration": 1.031
+  },
+  {
+    "id": "en-dog",
+    "text": "dog",
+    "lang": "en",
+    "key": "dog",
+    "duration": 0.676
+  },
+  {
+    "id": "en-cat",
+    "text": "cat",
+    "lang": "en",
+    "key": "cat",
+    "duration": 0.808
+  },
+  {
+    "id": "en-elephant",
+    "text": "elephant",
+    "lang": "en",
+    "key": "elephant",
+    "duration": 0.896
+  },
+  {
+    "id": "en-cow",
+    "text": "cow",
+    "lang": "en",
+    "key": "cow",
+    "duration": 0.883
+  },
+  {
+    "id": "en-fish",
+    "text": "fish",
+    "lang": "en",
+    "key": "fish",
+    "duration": 0.798
+  },
+  {
+    "id": "en-monkey",
+    "text": "monkey",
+    "lang": "en",
+    "key": "monkey",
+    "duration": 1.103
+  },
+  {
+    "id": "en-duck",
+    "text": "duck",
+    "lang": "en",
+    "key": "duck",
+    "duration": 0.867
+  },
+  {
+    "id": "en-horse",
+    "text": "horse",
+    "lang": "en",
+    "key": "horse",
+    "duration": 0.632
+  },
+  {
+    "id": "en-pig",
+    "text": "pig",
+    "lang": "en",
+    "key": "pig",
+    "duration": 0.739
+  },
+  {
+    "id": "en-sheep",
+    "text": "sheep",
+    "lang": "en",
+    "key": "sheep",
+    "duration": 0.668
+  },
+  {
+    "id": "en-tiger",
+    "text": "tiger",
+    "lang": "en",
+    "key": "tiger",
+    "duration": 0.921
+  },
+  {
+    "id": "en-giraffe",
+    "text": "giraffe",
+    "lang": "en",
+    "key": "giraffe",
+    "duration": 0.903
+  },
+  {
+    "id": "en-bear",
+    "text": "bear",
+    "lang": "en",
+    "key": "bear",
+    "duration": 0.947
+  },
+  {
+    "id": "en-rabbit",
+    "text": "rabbit",
+    "lang": "en",
+    "key": "rabbit",
+    "duration": 0.803
+  },
+  {
+    "id": "en-frog",
+    "text": "frog",
+    "lang": "en",
+    "key": "frog",
+    "duration": 0.717
+  },
+  {
+    "id": "en-penguin",
+    "text": "penguin",
+    "lang": "en",
+    "key": "penguin",
+    "duration": 1.199
+  },
+  {
+    "id": "en-panda",
+    "text": "panda",
+    "lang": "en",
+    "key": "panda",
+    "duration": 1.001
+  },
+  {
+    "id": "en-koala",
+    "text": "koala",
+    "lang": "en",
+    "key": "koala",
+    "duration": 1.315
+  },
+  {
+    "id": "en-zebra",
+    "text": "zebra",
+    "lang": "en",
+    "key": "zebra",
+    "duration": 1.143
+  },
+  {
+    "id": "en-owl",
+    "text": "owl",
+    "lang": "en",
+    "key": "owl",
+    "duration": 0.906
+  },
+  {
+    "id": "en-turtle",
+    "text": "turtle",
+    "lang": "en",
+    "key": "turtle",
+    "duration": 1.128
+  },
+  {
+    "id": "en-dolphin",
+    "text": "dolphin",
+    "lang": "en",
+    "key": "dolphin",
+    "duration": 1.297
+  },
+  {
+    "id": "en-whale",
+    "text": "whale",
+    "lang": "en",
+    "key": "whale",
+    "duration": 1.063
+  },
+  {
+    "id": "en-butterfly",
+    "text": "butterfly",
+    "lang": "en",
+    "key": "butterfly",
+    "duration": 1.179
+  },
+  {
+    "id": "en-crocodile",
+    "text": "crocodile",
+    "lang": "en",
+    "key": "crocodile",
+    "duration": 1.268
+  },
+  {
+    "id": "en-chicken",
+    "text": "chicken",
+    "lang": "en",
+    "key": "chicken",
+    "duration": 1.076
+  },
+  {
+    "id": "en-mouse",
+    "text": "mouse",
+    "lang": "en",
+    "key": "mouse",
+    "duration": 1.262
+  },
+  {
+    "id": "en-snake",
+    "text": "snake",
+    "lang": "en",
+    "key": "snake",
+    "duration": 1.17
+  },
+  {
+    "id": "en-octopus",
+    "text": "octopus",
+    "lang": "en",
+    "key": "octopus",
+    "duration": 1.448
+  },
+  {
+    "id": "en-red",
+    "text": "red",
+    "lang": "en",
+    "key": "red",
+    "duration": 1.722
+  },
+  {
+    "id": "en-blue",
+    "text": "blue",
+    "lang": "en",
+    "key": "blue",
+    "duration": 1.689
+  },
+  {
+    "id": "en-yellow",
+    "text": "yellow",
+    "lang": "en",
+    "key": "yellow",
+    "duration": 1.667
+  },
+  {
+    "id": "en-green",
+    "text": "green",
+    "lang": "en",
+    "key": "green",
+    "duration": 1.739
+  },
+  {
+    "id": "en-orange",
+    "text": "orange",
+    "lang": "en",
+    "key": "orange",
+    "duration": 1.609
+  },
+  {
+    "id": "en-purple",
+    "text": "purple",
+    "lang": "en",
+    "key": "purple",
+    "duration": 1.669
+  },
+  {
+    "id": "en-pink",
+    "text": "pink",
+    "lang": "en",
+    "key": "pink",
+    "duration": 1.608
+  },
+  {
+    "id": "en-brown",
+    "text": "brown",
+    "lang": "en",
+    "key": "brown",
+    "duration": 1.619
+  },
+  {
+    "id": "en-black",
+    "text": "black",
+    "lang": "en",
+    "key": "black",
+    "duration": 1.645
+  },
+  {
+    "id": "en-white",
+    "text": "white",
+    "lang": "en",
+    "key": "white",
+    "duration": 1.744
+  },
+  {
+    "id": "en-gray",
+    "text": "gray",
+    "lang": "en",
+    "key": "gray",
+    "duration": 1.642
+  },
+  {
+    "id": "en-light-blue",
+    "text": "light blue",
+    "lang": "en",
+    "key": "light blue",
+    "duration": 1.673
+  },
+  {
+    "id": "en-turquoise",
+    "text": "turquoise",
+    "lang": "en",
+    "key": "turquoise",
+    "duration": 0.981
+  },
+  {
+    "id": "en-lilac",
+    "text": "lilac",
+    "lang": "en",
+    "key": "lilac",
+    "duration": 0.837
+  },
+  {
+    "id": "en-fuchsia",
+    "text": "fuchsia",
+    "lang": "en",
+    "key": "fuchsia",
+    "duration": 0.781
+  },
+  {
+    "id": "en-beige",
+    "text": "beige",
+    "lang": "en",
+    "key": "beige",
+    "duration": 0.91
+  },
+  {
+    "id": "en-gold",
+    "text": "gold",
+    "lang": "en",
+    "key": "gold",
+    "duration": 0.862
+  },
+  {
+    "id": "en-silver",
+    "text": "silver",
+    "lang": "en",
+    "key": "silver",
+    "duration": 0.929
+  },
+  {
+    "id": "en-maroon",
+    "text": "maroon",
+    "lang": "en",
+    "key": "maroon",
+    "duration": 0.95
+  },
+  {
+    "id": "en-lime-green",
+    "text": "lime green",
+    "lang": "en",
+    "key": "lime green",
+    "duration": 1.264
+  },
+  {
+    "id": "en-navy-blue",
+    "text": "navy blue",
+    "lang": "en",
+    "key": "navy blue",
+    "duration": 1.422
+  },
+  {
+    "id": "en-coral",
+    "text": "coral",
+    "lang": "en",
+    "key": "coral",
+    "duration": 0.895
+  },
+  {
+    "id": "en-cream",
+    "text": "cream",
+    "lang": "en",
+    "key": "cream",
+    "duration": 0.853
+  },
+  {
+    "id": "en-violet",
+    "text": "violet",
+    "lang": "en",
+    "key": "violet",
+    "duration": 1.006
+  },
+  {
+    "id": "en-apple",
+    "text": "apple",
+    "lang": "en",
+    "key": "apple",
+    "duration": 0.784
+  },
+  {
+    "id": "en-banana",
+    "text": "banana",
+    "lang": "en",
+    "key": "banana",
+    "duration": 1.657
+  },
+  {
+    "id": "en-grapes",
+    "text": "grapes",
+    "lang": "en",
+    "key": "grapes",
+    "duration": 0.985
+  },
+  {
+    "id": "en-car",
+    "text": "car",
+    "lang": "en",
+    "key": "car",
+    "duration": 0.795
+  },
+  {
+    "id": "en-house",
+    "text": "house",
+    "lang": "en",
+    "key": "house",
+    "duration": 0.976
+  },
+  {
+    "id": "en-book",
+    "text": "book",
+    "lang": "en",
+    "key": "book",
+    "duration": 0.53
+  },
+  {
+    "id": "en-star",
+    "text": "star",
+    "lang": "en",
+    "key": "star",
+    "duration": 0.979
+  },
+  {
+    "id": "en-balloon",
+    "text": "balloon",
+    "lang": "en",
+    "key": "balloon",
+    "duration": 0.975
+  },
+  {
+    "id": "en-basket",
+    "text": "basket",
+    "lang": "en",
+    "key": "basket",
+    "duration": 1.114
+  },
+  {
+    "id": "en-flower",
+    "text": "flower",
+    "lang": "en",
+    "key": "flower",
+    "duration": 0.917
+  },
+  {
+    "id": "en-moon",
+    "text": "moon",
+    "lang": "en",
+    "key": "moon",
+    "duration": 0.944
+  },
+  {
+    "id": "q-words-0-0",
+    "text": "¿Con qué vocal empieza abeja?",
+    "lang": "es",
+    "key": "¿Con qué vocal empieza abeja?",
+    "duration": 3.259
+  },
+  {
+    "id": "q-words-0-1",
+    "text": "¿Con qué vocal empieza elefante?",
+    "lang": "es",
+    "key": "¿Con qué vocal empieza elefante?",
+    "duration": 3.379
+  },
+  {
+    "id": "q-words-0-2",
+    "text": "¿Con qué vocal empieza oso?",
+    "lang": "es",
+    "key": "¿Con qué vocal empieza oso?",
+    "duration": 3.295
+  },
+  {
+    "id": "q-words-0-3",
+    "text": "¿Con qué vocal empieza uva?",
+    "lang": "es",
+    "key": "¿Con qué vocal empieza uva?",
+    "duration": 3.337
+  },
+  {
+    "id": "q-words-0-4",
+    "text": "¿Con qué vocal empieza iguana?",
+    "lang": "es",
+    "key": "¿Con qué vocal empieza iguana?",
+    "duration": 3.349
+  },
+  {
+    "id": "q-words-0-5",
+    "text": "Encuentra la letra M.",
+    "lang": "es",
+    "key": "Encuentra la letra M.",
+    "duration": 3.216
+  },
+  {
+    "id": "q-words-1-0",
+    "text": "Completa la palabra: C espacio SA",
+    "lang": "es",
+    "key": "Completa la palabra: C _ SA",
+    "duration": 3.755
+  },
+  {
+    "id": "q-words-1-1",
+    "text": "Completa la palabra: G espacio TO",
+    "lang": "es",
+    "key": "Completa la palabra: G _ TO",
+    "duration": 3.936
+  },
+  {
+    "id": "q-words-1-2",
+    "text": "¿Qué sílaba empieza la palabra mano?",
+    "lang": "es",
+    "key": "¿Qué sílaba empieza la palabra mano?",
+    "duration": 3.274
+  },
+  {
+    "id": "q-words-1-3",
+    "text": "¿Qué palabra corresponde al dibujo?",
+    "lang": "es",
+    "key": "¿Qué palabra corresponde al dibujo?",
+    "duration": 2.811
+  },
+  {
+    "id": "q-words-1-4",
+    "text": "¿Qué palabra corresponde al dibujo?",
+    "lang": "es",
+    "key": "¿Qué palabra corresponde al dibujo?",
+    "duration": 2.977
+  },
+  {
+    "id": "q-words-1-5",
+    "text": "Completa: PA espacio O",
+    "lang": "es",
+    "key": "Completa: PA _ O",
+    "duration": 3.636
+  },
+  {
+    "id": "q-words-1-6",
+    "text": "¿Con qué letra empieza luna?",
+    "lang": "es",
+    "key": "¿Con qué letra empieza luna?",
+    "duration": 3.141
+  },
+  {
+    "id": "q-animals-0-0",
+    "text": "¿Qué animal ves?",
+    "lang": "es",
+    "key": "¿Qué animal ves?",
+    "duration": 2.017
+  },
+  {
+    "id": "q-animals-0-1",
+    "text": "¿Qué animal ves?",
+    "lang": "es",
+    "key": "¿Qué animal ves?",
+    "duration": 2.736
+  },
+  {
+    "id": "q-animals-0-2",
+    "text": "¿Qué animal ves?",
+    "lang": "es",
+    "key": "¿Qué animal ves?",
+    "duration": 3.082
+  },
+  {
+    "id": "q-animals-0-3",
+    "text": "¿Cuál animal hace miau?",
+    "lang": "es",
+    "key": "¿Cuál animal hace miau?",
+    "duration": 2.866
+  },
+  {
+    "id": "q-animals-0-4",
+    "text": "¿Cuál animal hace mu?",
+    "lang": "es",
+    "key": "¿Cuál animal hace mu?",
+    "duration": 2.998
+  },
+  {
+    "id": "q-animals-0-5",
+    "text": "¿Qué animal ves?",
+    "lang": "es",
+    "key": "¿Qué animal ves?",
+    "duration": 2.88
+  },
+  {
+    "id": "q-animals-1-0",
+    "text": "¿Qué animal vive en el agua?",
+    "lang": "es",
+    "key": "¿Qué animal vive en el agua?",
+    "duration": 3.017
+  },
+  {
+    "id": "q-animals-1-1",
+    "text": "¿Qué animal tiene una trompa?",
+    "lang": "es",
+    "key": "¿Qué animal tiene una trompa?",
+    "duration": 3.303
+  },
+  {
+    "id": "q-animals-1-2",
+    "text": "¿Qué animal tiene un cuello muy largo?",
+    "lang": "es",
+    "key": "¿Qué animal tiene un cuello muy largo?",
+    "duration": 4.051
+  },
+  {
+    "id": "q-animals-1-3",
+    "text": "¿Qué animal hace cuac?",
+    "lang": "es",
+    "key": "¿Qué animal hace cuac?",
+    "duration": 3.197
+  },
+  {
+    "id": "q-animals-1-4",
+    "text": "¿Qué animal tiene alas y puede volar?",
+    "lang": "es",
+    "key": "¿Qué animal tiene alas y puede volar?",
+    "duration": 4.197
+  },
+  {
+    "id": "q-animals-1-5",
+    "text": "¿Qué animal nos da leche?",
+    "lang": "es",
+    "key": "¿Qué animal nos da leche?",
+    "duration": 2.996
+  },
+  {
+    "id": "q-body-0-0",
+    "text": "¿Con qué parte del cuerpo vemos?",
+    "lang": "es",
+    "key": "¿Con qué parte del cuerpo vemos?",
+    "duration": 3.099
+  },
+  {
+    "id": "q-body-0-1",
+    "text": "¿Con qué parte del cuerpo escuchamos?",
+    "lang": "es",
+    "key": "¿Con qué parte del cuerpo escuchamos?",
+    "duration": 3.384
+  },
+  {
+    "id": "q-body-0-2",
+    "text": "¿Con qué parte olemos?",
+    "lang": "es",
+    "key": "¿Con qué parte olemos?",
+    "duration": 3.24
+  },
+  {
+    "id": "q-body-0-3",
+    "text": "¿Qué parte del cuerpo usamos para caminar?",
+    "lang": "es",
+    "key": "¿Qué parte del cuerpo usamos para caminar?",
+    "duration": 3.94
+  },
+  {
+    "id": "q-body-0-4",
+    "text": "¿Qué parte usamos para aplaudir?",
+    "lang": "es",
+    "key": "¿Qué parte usamos para aplaudir?",
+    "duration": 3.177
+  },
+  {
+    "id": "q-body-0-5",
+    "text": "¿Con qué parte sonreímos?",
+    "lang": "es",
+    "key": "¿Con qué parte sonreímos?",
+    "duration": 3.197
+  },
+  {
+    "id": "q-body-1-0",
+    "text": "¿Dónde están los dedos de las manos?",
+    "lang": "es",
+    "key": "¿Dónde están los dedos de las manos?",
+    "duration": 3.53
+  },
+  {
+    "id": "q-body-1-1",
+    "text": "¿Qué sentido nos permite escuchar música?",
+    "lang": "es",
+    "key": "¿Qué sentido nos permite escuchar música?",
+    "duration": 3.488
+  },
+  {
+    "id": "q-body-1-2",
+    "text": "¿Qué sentido usamos al probar una fruta?",
+    "lang": "es",
+    "key": "¿Qué sentido usamos al probar una fruta?",
+    "duration": 3.657
+  },
+  {
+    "id": "q-body-1-3",
+    "text": "¿Qué órgano bombea sangre?",
+    "lang": "es",
+    "key": "¿Qué órgano bombea sangre?",
+    "duration": 2.735
+  },
+  {
+    "id": "q-body-1-4",
+    "text": "¿Qué órgano está protegido por el cráneo?",
+    "lang": "es",
+    "key": "¿Qué órgano está protegido por el cráneo?",
+    "duration": 3.539
+  },
+  {
+    "id": "q-body-1-5",
+    "text": "¿Qué usamos para masticar?",
+    "lang": "es",
+    "key": "¿Qué usamos para masticar?",
+    "duration": 2.737
+  }
+]

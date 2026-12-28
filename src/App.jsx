@@ -1,3 +1,4 @@
+import { stopVoice, speakModuleInstruction } from './services/sound';
 import React, { useEffect, useId, useMemo, useState } from 'react';
 
 import {
@@ -36,7 +37,9 @@ import {
 } from './services/sound';
 import English from './English';
 import Reto from './Reto';
-import ExtraGames, { EXTRA_GAMES, LEVEL_LABELS, levelForAge, ExtraProgress } from './ExtraGames';
+import ExtraGames, { EXTRA_GAMES, levelForAge, ExtraProgress } from './ExtraGames';
+import { Visual, puzzleImageUrl } from './Visual';
+import './styles/jumati-realista.css';
 import { Leon, Cara } from './Dibujos';
 import { decir } from './services/sound';
 
@@ -181,9 +184,8 @@ function App() {
   const [gain, setGain] = useState(0);
   const [round, setRound] = useState(0);
   const [extraType, setExtraType] = useState(null);
-  const [chosenLevel, setChosenLevel] = useState(null);
-  const gameLevel = chosenLevel ?? levelForAge(current?.age);
-  const openExtra = type => { setExtraType(type); go('extra'); };
+  const gameLevel = levelForAge(current?.age);
+  const openExtra = type => { setExtraType(type); go('extra'); speakModuleInstruction(type); };
   const rewardExtra = () => {
     if (!current?.user || !extraType) return;
     const p = getProgress(current.user);
@@ -275,7 +277,7 @@ function App() {
       stopMusic();
 
       try {
-        window.speechSynthesis?.cancel();
+        void 0;
       } catch (error) {
         console.warn(error);
       }
@@ -290,7 +292,8 @@ function App() {
      ======================================================= */
 
   const go = async screenName => {
-    try { window.speechSynthesis?.cancel(); } catch (error) { console.warn(error); }
+    stopVoice();
+    try { void 0; } catch (error) { console.warn(error); }
 
     /*
       Primero navegamos.
@@ -310,7 +313,6 @@ function App() {
 
 
   const entrar = u => {
-    setChosenLevel(null);
     localStorage.removeItem('jumati_remember');
     login(u.user, u.password);
     setCurrent(u);
@@ -527,17 +529,26 @@ function App() {
      CONTENEDOR
      ======================================================= */
 
+  const showBottomNav = ['menu','achievements','progress'].includes(screen);
+  const bottomNav = (
+    <nav className="jv-nav" aria-label="Navegación del jugador">
+      <button type="button" aria-current={screen==='achievements'?'page':undefined} onClick={() => go('achievements')}><span aria-hidden="true">🏆</span>Logros</button>
+      <button type="button" aria-current={screen==='progress'?'page':undefined} onClick={() => go('progress')}><span aria-hidden="true">📊</span>Progreso</button>
+      <button type="button" className="jv-exit" onClick={() => { logout(); setCurrent(null); try { stopMusic(); } catch {} go('home'); }}><span aria-hidden="true">🚪</span>Salir</button>
+    </nav>
+  );
   const shell = content => (
 
     <main className="app">
 
-      <section className="screen">
+      <section className={`screen${showBottomNav ? " jx-nav-screen" : ""}`}>
 
         <div className="cloud c1" />
 
         <div className="cloud c2" />
 
         {content}
+        {showBottomNav && bottomNav}
 
         <div className="ground" />
 
@@ -555,7 +566,7 @@ function App() {
     return shell(
       <div className="center">
         <Logo />
-        <div className="mascota"><Leon /></div>
+        <div className="mascota"><Visual name="mascot-lion" symbol="🦁" alt="León de JUMATI" className="jv-mascot" /></div>
         <button type="button" className="btn jugar" onClick={() => {
           const hay = getUsers().length > 0;
           go(hay ? 'who' : 'register');
@@ -574,7 +585,7 @@ function App() {
         <div className="tarjetas">
           {getUsers().map(u => (
             <button type="button" key={u.user} onClick={() => { entrar(u); decir([`¡Hola, ${u.name}!`]); }}>
-              <Cara nina={u.gender === 'nina'} /><small>{u.name}</small>
+              <Visual name={u.gender === 'nina' ? 'avatar-girl' : 'avatar-boy'} symbol={u.gender === 'nina' ? '👧' : '👦'} className="jv-avatar" /><small>{u.name}</small>
             </button>
           ))}
         </div>
@@ -593,7 +604,7 @@ function App() {
             {[['nino', '👦', 'Niño'], ['nina', '👧', 'Niña']].map(([g, avatar, texto]) => (
               <button type="button" key={g} className={form.gender === g ? 'on' : ''}
                 onClick={() => { decir([texto]); setForm({ ...form, gender: g, avatar }); }}>
-                <Cara nina={g === 'nina'} /><small>{texto}</small>
+                <Visual name={g === 'nina' ? 'avatar-girl' : 'avatar-boy'} symbol={g === 'nina' ? '👧' : '👦'} className="jv-avatar" /><small>{texto}</small>
               </button>
             ))}
           </div>
@@ -620,21 +631,15 @@ function App() {
           <div><b>¡Hola, {current?.name}!</b></div>
           <strong>⭐ {progress.stars}</strong>
         </div>
-        <label className="jx-level-picker">
-          <span>Mi nivel</span>
-          <select value={gameLevel} onChange={e => setChosenLevel(Number(e.target.value))} aria-label="Nivel de aprendizaje">
-            {LEVEL_LABELS.map((label, i) => <option key={label} value={i}>{label}</option>)}
-          </select>
-        </label>
         <h2 className="jx-section-title">🎮 Juguemos</h2>
         <div className="islas">
           {[['🍎', 'Contar', '#8FD0FF', () => startGame('count')],
             ['➕', 'Sumas', '#A8E6A1', () => startGame('sum')],
             ['➖', 'Restas', '#FFC48A', () => startGame('sub')],
             ['🔢', 'Series', '#FFE680', () => startGame('seq')],
-            ['🦜', 'Inglés', '#D4BBFF', () => go('english')],
+            ['🦜', 'Inglés', '#D4BBFF', () => { go('english'); speakModuleInstruction('english'); }],
             ['🧩', 'Puzzles', '#FFB3C7', () => go('puzzles')],
-            ...EXTRA_GAMES.slice(0,3).map(m => [m.icon,m.name,m.color,() => openExtra(m.id)])
+            ...EXTRA_GAMES.slice(0,2).map(m => [m.icon,m.name,m.color,() => openExtra(m.id)])
           ].map(([icon, name, color, open]) => (
             <button type="button" key={name} style={{ background: color }} onClick={open}>
               <span>{icon}</span>{name}
@@ -643,16 +648,11 @@ function App() {
         </div>
         <h2 className="jx-section-title">🌟 Más para aprender</h2>
         <div className="islas">
-          {EXTRA_GAMES.slice(3).map(m => (
+          {[...EXTRA_GAMES.slice(3), EXTRA_GAMES[2]].map(m => (
             <button type="button" key={m.id} style={{background:m.color}} onClick={() => openExtra(m.id)}>
               <span>{m.icon}</span>{m.name}
             </button>
           ))}
-        </div>
-        <div className="temas">
-          <button type="button" onClick={() => go('achievements')}>🏆 Logros</button>
-          <button type="button" onClick={() => go('progress')}>📊 Progreso</button>
-          <button type="button" onClick={() => { logout(); setCurrent(null); stopMusic(); go('home'); }}>🚪 Salir</button>
         </div>
       </div>
     );
@@ -665,7 +665,13 @@ function App() {
 
   if (screen === 'english') {
     return shell(
-      <English onBack={() => go('menu')} />
+      <English onBack={() => go('menu')} onReward={() => {
+        if (!current?.user) return;
+        const p = getProgress(current.user);
+        p.stars = (Number(p.stars) || 0) + 1;
+        p.extraGames = { ...(p.extraGames || {}), english: (Number(p.extraGames?.english) || 0) + 1 };
+        saveProgress(current.user, p);
+      }} />
     );
   }
 
@@ -799,9 +805,7 @@ function App() {
               }}
             >
 
-              <span>
-                {x.icon}
-              </span>
+              <img className="jv-puzzle-cover" src={puzzleImageUrl(x.index)} alt="" loading="lazy" draggable="false" />
 
               <b>
                 {x.index + 1}. {x.name}
@@ -1299,7 +1303,7 @@ function PuzzleGame({
       stopMusic();
 
       try {
-        window.speechSynthesis?.cancel();
+        void 0;
       } catch (error) {
         console.warn(error);
       }
@@ -1329,7 +1333,7 @@ function PuzzleGame({
 
   const [foto, setFoto] = useState(null);
   useEffect(() => {
-    const url = `${import.meta.env.BASE_URL}imagenes/rompecabezas/${puzzle.index + 1}.jpg`;
+    const url = puzzleImageUrl(puzzle.index);
     const img = new Image();
     img.onload = () => setFoto(url);
     img.src = url;
@@ -1922,6 +1926,7 @@ function PuzzleGame({
             <div className="tray">
 
               <div className="puzzle-tools">
+          <button type="button" className="reset-only" onClick={() => speakPuzzleInstruction(gender)} aria-label="Escuchar instrucciones">🔊 Escuchar</button>
 
                 <button
                   type="button"
