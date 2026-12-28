@@ -1,4 +1,4 @@
-﻿let ctx = null;
+let ctx = null;
 let master = null;
 let timer = null;
 let enabled = true;
@@ -48,7 +48,7 @@ const ensure = () => {
 
 /* =========================================================
    DESBLOQUEO DE AUDIO PARA IPHONE / SAFARI
-   Se ejecutarÃ¡ despuÃ©s de una interacciÃ³n del usuario.
+   Se ejecutará después de una interacción del usuario.
    ========================================================= */
 
 export const unlockAudio = async () => {
@@ -59,7 +59,7 @@ export const unlockAudio = async () => {
       try {
         Promise.resolve(c.resume()).catch(() => {});
       } catch (error) {
-        console.warn("Safari no permitiÃ³ reanudar AudioContext:", error);
+        console.warn("Safari no permitió reanudar AudioContext:", error);
       }
     }
 
@@ -219,7 +219,7 @@ export const winSound = () => {
 };
 
 /* =========================================================
-   MÃšSICA
+   MÚSICA
    ========================================================= */
 
 const themes = [
@@ -272,7 +272,7 @@ export const startMusic = (theme = 0) => {
 
         i++;
       } catch (error) {
-        console.warn("Error reproduciendo mÃºsica:", error);
+        console.warn("Error reproduciendo música:", error);
       }
     };
 
@@ -281,7 +281,7 @@ export const startMusic = (theme = 0) => {
     timer = setInterval(play, 430);
 
   } catch (error) {
-    console.warn("MÃºsica no disponible:", error);
+    console.warn("Música no disponible:", error);
   }
 };
 
@@ -356,7 +356,7 @@ export function speak(
     /*
       Intentamos mantener el AudioContext activo,
       pero un fallo de Web Audio nunca debe impedir
-      que JUMATI continÃºe funcionando.
+      que JUMATI continúe funcionando.
     */
     const c = ensure();
 
@@ -375,7 +375,7 @@ export function speak(
     const synthesis = window.speechSynthesis;
 
     /*
-      Safari/iOS puede quedarse con una locuciÃ³n
+      Safari/iOS puede quedarse con una locución
       anterior en cola. La cancelamos antes de hablar.
     */
     try {
@@ -411,7 +411,7 @@ export function speak(
           );
         }
       } catch (error) {
-        // No bloquear la aplicaciÃ³n.
+        // No bloquear la aplicación.
       }
     };
 
@@ -419,8 +419,8 @@ export function speak(
     utterance.onerror = restoreMusic;
 
     /*
-      PequeÃ±o reinicio para Safari/iOS.
-      Se ejecuta despuÃ©s de cancelar la cola.
+      Pequeño reinicio para Safari/iOS.
+      Se ejecuta después de cancelar la cola.
     */
     setTimeout(() => {
       try {
@@ -437,10 +437,10 @@ export function speak(
 
   } catch (error) {
     /*
-      La voz nunca debe bloquear la navegaciÃ³n.
+      La voz nunca debe bloquear la navegación.
     */
     console.warn(
-      "SÃ­ntesis de voz no disponible:",
+      "Síntesis de voz no disponible:",
       error
     );
   }
@@ -453,9 +453,9 @@ export function speak(
 export const speakCorrect = gender =>
   speak(
     [
-      "Â¡SÃ­! Â¡Muy bien!",
-      "Â¡Excelente! Â¡Lo hiciste genial!",
-      "Â¡SÃºper! Â¡Respuesta correcta!"
+      "¡Sí! ¡Muy bien!",
+      "¡Excelente! ¡Lo hiciste genial!",
+      "¡Súper! ¡Respuesta correcta!"
     ][Math.floor(Math.random() * 3)],
     gender,
     { rate: 1.05 }
@@ -463,20 +463,20 @@ export const speakCorrect = gender =>
 
 export const speakWrong = gender =>
   speak(
-    "Â¡Casi! IntÃ©ntalo otra vez. Â¡TÃº puedes!",
+    "¡Casi! Inténtalo otra vez. ¡Tú puedes!",
     gender,
     { rate: 1.05 }
   );
 
 export const speakPuzzleComplete = gender =>
   speak(
-    "Â¡Rompecabezas completado! Â¡Lo lograste! Â¡Muy bien!",
+    "¡Rompecabezas completado! ¡Lo lograste! ¡Muy bien!",
     gender,
     { rate: 1.05 }
   );
 
 /* =========================================================
-   NÃšMEROS Y GRAMÃTICA
+   NÚMEROS Y GRAMÁTICA
    ========================================================= */
 
 const words = [
@@ -496,7 +496,7 @@ const words = [
   "trece",
   "catorce",
   "quince",
-  "diecisÃ©is",
+  "dieciséis",
   "diecisiete",
   "dieciocho",
   "diecinueve",
@@ -517,7 +517,7 @@ const quantified = (item, n) => {
 };
 
 /* =========================================================
-   INSTRUCCIONES DE MATEMÃTICAS
+   INSTRUCCIONES DE MATEMÁTICAS
    ========================================================= */
 
 export const speakMathInstruction = (
@@ -536,28 +536,28 @@ export const speakMathInstruction = (
   if (type === "sum") {
     text =
       `Tenemos ${quantified(item, a)}, ` +
-      `mÃ¡s ${quantified(item, b)}. ` +
-      `Â¿CuÃ¡ntos ${item.many} tenemos en total?`;
+      `más ${quantified(item, b)}. ` +
+      `¿Cuántos ${item.many} tenemos en total?`;
   }
 
   else if (type === "sub") {
     text =
       `Tenemos ${quantified(item, a)}. ` +
       `Quitamos ${quantified(item, b)}. ` +
-      `Â¿CuÃ¡ntos ${item.many} quedan?`;
+      `¿Cuántos ${item.many} quedan?`;
   }
 
   else if (type === "count") {
     text =
-      `Â¿CuÃ¡ntos ${item.many} hay? ` +
-      `Cuenta con atenciÃ³n.`;
+      `¿Cuántos ${item.many} hay? ` +
+      `Cuenta con atención.`;
   }
 
   else {
     text =
-      `Mira los nÃºmeros. ` +
+      `Mira los números. ` +
       `${num(a)}, ${num(a + b)}, ${num(a + 2 * b)}. ` +
-      `Â¿QuÃ© nÃºmero sigue?`;
+      `¿Qué número sigue?`;
   }
 
   speak(
@@ -573,15 +573,15 @@ export const speakMathInstruction = (
 
 export const speakPuzzleInstruction = gender =>
   speak(
-    "Â¡Arma el dibujo!",
+    "¡Arma el dibujo!",
     gender,
     { rate: 1.05 }
   );
 const mejorVoz = lang => {
   const todas = window.speechSynthesis.getVoices().filter(x => x.lang.toLowerCase().startsWith(lang.slice(0, 2)));
   // una sola voz femenina; se descartan las voces de hombre conocidas
-  const mujer = /helena|sabina|laura|paulina|m[oÃ³]nica|dalia|elvira|elena|paloma|salom[eÃ©]|camila|zira|samantha|jenny|aria|female|mujer|google/i;
-  const hombre = /pablo|ra[uÃº]l|jorge|juan|diego|[aÃ¡]lvaro|carlos|david|mark|guy|daniel|\bmale/i;
+  const mujer = /helena|sabina|laura|paulina|m[oó]nica|dalia|elvira|elena|paloma|salom[eé]|camila|zira|samantha|jenny|aria|female|mujer|google/i;
+  const hombre = /pablo|ra[uú]l|jorge|juan|diego|[aá]lvaro|carlos|david|mark|guy|daniel|\bmale/i;
   const v = todas.filter(x => !hombre.test(x.name));
   return v.find(x => mujer.test(x.name) && /natural|neural/i.test(x.name)) || v.find(x => mujer.test(x.name)) || v[0] || todas[0];
 };
@@ -600,5 +600,5 @@ export const decir = (...frases) => {
     u.pitch = 1.1;
     s.speak(u);
   });
-  } catch (error) { console.warn('Voz no disponible:', error); }
+  } catch (error) { console.warn(error); }
 };

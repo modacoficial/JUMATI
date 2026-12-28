@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useId, useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 
 import {
   getUsers,
@@ -73,16 +73,16 @@ const shuffle = a => {
 
 
 const objects = [
-  { icon: 'ðŸŽ', one: 'manzana', many: 'manzanas', gender: 'f' },
-  { icon: 'ðŸ¶', one: 'perrito', many: 'perritos', gender: 'm' },
-  { icon: 'ðŸ ', one: 'pez', many: 'peces', gender: 'm' },
-  { icon: 'ðŸ¦‹', one: 'mariposa', many: 'mariposas', gender: 'f' },
-  { icon: 'ðŸš—', one: 'carrito', many: 'carritos', gender: 'm' },
-  { icon: 'â­', one: 'estrella', many: 'estrellas', gender: 'f' },
-  { icon: 'ðŸŽˆ', one: 'globo', many: 'globos', gender: 'm' },
-  { icon: 'ðŸ°', one: 'conejito', many: 'conejitos', gender: 'm' },
-  { icon: 'ðŸŒ', one: 'plÃ¡tano', many: 'plÃ¡tanos', gender: 'm' },
-  { icon: 'ðŸ±', one: 'gatito', many: 'gatitos', gender: 'm' }
+  { icon: '🍎', one: 'manzana', many: 'manzanas', gender: 'f' },
+  { icon: '🐶', one: 'perrito', many: 'perritos', gender: 'm' },
+  { icon: '🐠', one: 'pez', many: 'peces', gender: 'm' },
+  { icon: '🦋', one: 'mariposa', many: 'mariposas', gender: 'f' },
+  { icon: '🚗', one: 'carrito', many: 'carritos', gender: 'm' },
+  { icon: '⭐', one: 'estrella', many: 'estrellas', gender: 'f' },
+  { icon: '🎈', one: 'globo', many: 'globos', gender: 'm' },
+  { icon: '🐰', one: 'conejito', many: 'conejitos', gender: 'm' },
+  { icon: '🍌', one: 'plátano', many: 'plátanos', gender: 'm' },
+  { icon: '🐱', one: 'gatito', many: 'gatitos', gender: 'm' }
 ];
 
 
@@ -157,7 +157,7 @@ function App() {
     password: '',
     age: '5',
     gender: 'nino',
-    avatar: 'ðŸ¦'
+    avatar: '🦁'
   });
 
 
@@ -191,7 +191,7 @@ function App() {
 
 
   /* =======================================================
-     MÃšSICA
+     MÚSICA
      ======================================================= */
 
   useEffect(() => {
@@ -226,7 +226,7 @@ function App() {
 
 
   /* =======================================================
-     VOZ DE MATEMÃTICAS
+     VOZ DE MATEMÁTICAS
      ======================================================= */
 
   useEffect(() => {
@@ -287,7 +287,7 @@ function App() {
 
 
   /* =======================================================
-     NAVEGACIÃ“N
+     NAVEGACIÓN
      ======================================================= */
 
   const go = async screenName => {
@@ -584,9 +584,9 @@ function App() {
         <div className="mascota"><Leon /></div>
         <button type="button" className="btn jugar" onClick={() => {
           const hay = getUsers().length > 0;
-          decir([hay ? 'Â¡Hola! Â¿QuiÃ©n eres?' : 'Â¡Hola! Â¿Eres niÃ±o o niÃ±a?']);
+          decir([hay ? '¡Hola! ¿Quién eres?' : '¡Hola! ¿Eres niño o niña?']);
           go(hay ? 'who' : 'register');
-        }}>â–¶ Â¡JUGAR!</button>
+        }}>▶ ¡JUGAR!</button>
       </div>
     );
   }
@@ -594,12 +594,12 @@ function App() {
   if (screen === 'who') {
     return shell(
       <div className="center">
-        <button type="button" className="back" onClick={() => go('home')}>â†</button>
+        <button type="button" className="back" onClick={() => go('home')}>←</button>
         <Logo />
-        <h1>Â¿QuiÃ©n eres?</h1>
+        <h1>¿Quién eres?</h1>
         <div className="tarjetas">
           {getUsers().map(u => (
-            <button type="button" key={u.user} onClick={() => { decir([`Â¡Hola, ${u.name}!`]); entrar(u); }}>
+            <button type="button" key={u.user} onClick={() => { decir([`¡Hola, ${u.name}!`]); entrar(u); }}>
               <Cara nina={u.gender === 'nina'} /><small>{u.name}</small>
             </button>
           ))}
@@ -612,11 +612,11 @@ function App() {
   if (screen === 'register') {
     return shell(
       <div className="card-wrap">
-        <button type="button" className="back" onClick={() => go('home')}>â†</button>
+        <button type="button" className="back" onClick={() => go('home')}>←</button>
         <Logo />
         <form className="card" onSubmit={register}>
           <div className="tarjetas">
-            {[['nino', 'ðŸ‘¦', 'NiÃ±o'], ['nina', 'ðŸ‘§', 'NiÃ±a']].map(([g, avatar, texto]) => (
+            {[['nino', '👦', 'Niño'], ['nina', '👧', 'Niña']].map(([g, avatar, texto]) => (
               <button type="button" key={g} className={form.gender === g ? 'on' : ''}
                 onClick={() => { decir([texto]); setForm({ ...form, gender: g, avatar }); }}>
                 <Cara nina={g === 'nina'} /><small>{texto}</small>
@@ -630,7 +630,7 @@ function App() {
             <option>4</option><option>5</option><option>6</option>
           </select>
           {msg && <div className="error">{msg}</div>}
-          <button type="submit" className="btn jugar">Â¡Vamos!</button>
+          <button type="submit" className="btn jugar">¡Vamos!</button>
         </form>
       </div>
     );
@@ -639,19 +639,20 @@ function App() {
   if (screen === 'menu') {
     return shell(
       <div className="center">
+        <button type="button" className="back" aria-label="Volver a perfiles" onClick={() => go('who')}>&#8592;</button>
         <Logo />
         <div className="profile">
           <span>{current?.avatar}</span>
-          <div><b>Â¡Hola, {current?.name}!</b></div>
-          <strong>â­ {progress.stars}</strong>
+          <div><b>¡Hola, {current?.name}!</b></div>
+          <strong>⭐ {progress.stars}</strong>
         </div>
         <div className="islas">
-          {[['ðŸŽ', 'Contar', '#8FD0FF', () => startGame('count')],
-            ['âž•', 'Sumas', '#A8E6A1', () => startGame('sum')],
-            ['âž–', 'Restas', '#FFC48A', () => startGame('sub')],
-            ['ðŸ”¢', 'Series', '#FFE680', () => startGame('seq')],
-            ['ðŸ¦œ', 'InglÃ©s', '#D4BBFF', () => go('english')],
-            ['ðŸ§©', 'Puzzles', '#FFB3C7', () => go('puzzles')]
+          {[['🍎', 'Contar', '#8FD0FF', () => startGame('count')],
+            ['➕', 'Sumas', '#A8E6A1', () => startGame('sum')],
+            ['➖', 'Restas', '#FFC48A', () => startGame('sub')],
+            ['🔢', 'Series', '#FFE680', () => startGame('seq')],
+            ['🦜', 'Inglés', '#D4BBFF', () => go('english')],
+            ['🧩', 'Puzzles', '#FFB3C7', () => go('puzzles')]
           ].map(([icon, name, color, open]) => (
             <button type="button" key={name} style={{ background: color }} onClick={() => { open(); }}>
               <span>{icon}</span>{name}
@@ -659,9 +660,9 @@ function App() {
           ))}
         </div>
         <div className="temas">
-          <button type="button" onClick={() => go('achievements')}>ðŸ† Logros</button>
-          <button type="button" onClick={() => go('progress')}>ðŸ“Š Progreso</button>
-          <button type="button" onClick={() => { logout(); setCurrent(null); stopMusic(); go('home'); }}>ðŸšª Salir</button>
+          <button type="button" onClick={() => go('achievements')}>🏆 Logros</button>
+          <button type="button" onClick={() => go('progress')}>📊 Progreso</button>
+          <button type="button" onClick={() => { logout(); setCurrent(null); stopMusic(); go('home'); }}>🚪 Salir</button>
         </div>
       </div>
     );
@@ -688,12 +689,12 @@ function App() {
           className="back"
           onClick={() => go('menu')}
         >
-          â†
+          ←
         </button>
 
 
         <h1>
-          ðŸŽ® Elige un juego
+          🎮 Elige un juego
         </h1>
 
         <p>
@@ -709,7 +710,7 @@ function App() {
               startGame('sum')
             }
           >
-            <span>âž•</span>
+            <span>➕</span>
             <b>Sumas</b>
             <small>Junta cantidades</small>
           </button>
@@ -721,7 +722,7 @@ function App() {
               startGame('sub')
             }
           >
-            <span>âž–</span>
+            <span>➖</span>
             <b>Restas</b>
             <small>Quita y descubre</small>
           </button>
@@ -733,7 +734,7 @@ function App() {
               startGame('count')
             }
           >
-            <span>ðŸŽ</span>
+            <span>🍎</span>
             <b>Contar</b>
             <small>Cuenta los dibujos</small>
           </button>
@@ -745,7 +746,7 @@ function App() {
               startGame('seq')
             }
           >
-            <span>ðŸ”¢</span>
+            <span>🔢</span>
             <b>Series</b>
             <small>Completa la secuencia</small>
           </button>
@@ -772,12 +773,12 @@ function App() {
           className="back"
           onClick={() => go('menu')}
         >
-          â†
+          ←
         </button>
 
 
         <h1>
-          ðŸ§© Elige tu rompecabezas
+          🧩 Elige tu rompecabezas
         </h1>
 
         <p>
@@ -837,7 +838,7 @@ function App() {
           className="back"
           onClick={() => go('puzzles')}
         >
-          â†
+          ←
         </button>
 
 
@@ -848,7 +849,7 @@ function App() {
 
 
         <h2>
-          Â¿CuÃ¡ntas piezas quieres?
+          ¿Cuántas piezas quieres?
         </h2>
 
 
@@ -894,7 +895,7 @@ function App() {
 
 
         <p className="pill">
-          ðŸ¦ A mayor nÃºmero de piezas, mayor desafÃ­o
+          🦁 A mayor número de piezas, mayor desafío
         </p>
 
       </div>
@@ -935,12 +936,12 @@ function App() {
       <div className="center">
 
         <div className="celebrate">
-          ðŸŽ‰
+          🎉
         </div>
 
 
         <h1>
-          Â¡COMPLETADO!
+          ¡COMPLETADO!
         </h1>
 
 
@@ -950,12 +951,12 @@ function App() {
 
 
         <div className="stars-big">
-          â­â­â­
+          ⭐⭐⭐
         </div>
 
 
         <p className="pill">
-          {gain ? 'Ganaste +3 estrellas' : 'Â¡Muy bien practicado!'}
+          {gain ? 'Ganaste +3 estrellas' : '¡Muy bien practicado!'}
         </p>
 
 
@@ -968,7 +969,7 @@ function App() {
               go('puzzles')
             }
           >
-            â–¶ï¸ Siguiente rompecabezas
+            ▶️ Siguiente rompecabezas
           </button>
 
 
@@ -979,7 +980,7 @@ function App() {
               go('menu')
             }
           >
-            ðŸ  Volver al menÃº
+            🏠 Volver al menú
           </button>
 
         </div>
@@ -990,7 +991,7 @@ function App() {
 
 
   /* =======================================================
-     MATEMÃTICAS
+     MATEMÁTICAS
      ======================================================= */
 
   if (screen === 'math') {
@@ -1024,12 +1025,12 @@ function App() {
           className="back"
           onClick={() => go('menu')}
         >
-          â†
+          ←
         </button>
 
 
         <h1>
-          ðŸ† Mis logros
+          🏆 Mis logros
         </h1>
 
 
@@ -1042,10 +1043,10 @@ function App() {
                 : ''
             }
           >
-            ðŸŒŸ
+            🌟
             <b>Primer acierto</b>
             <small>
-              Resuelve 1 reto matemÃ¡tico
+              Resuelve 1 reto matemático
             </small>
           </div>
 
@@ -1057,10 +1058,10 @@ function App() {
                 : ''
             }
           >
-            ðŸ§ 
+            🧠
             <b>Mente brillante</b>
             <small>
-              10 retos matemÃ¡ticos
+              10 retos matemáticos
             </small>
           </div>
 
@@ -1072,7 +1073,7 @@ function App() {
                 : ''
             }
           >
-            ðŸ§©
+            🧩
             <b>Primer puzzle</b>
             <small>
               Completa 1 rompecabezas
@@ -1087,7 +1088,7 @@ function App() {
                 : ''
             }
           >
-            ðŸ…
+            🏅
             <b>Maestro puzzle</b>
             <small>
               Completa 5 rompecabezas
@@ -1102,7 +1103,7 @@ function App() {
                 : ''
             }
           >
-            â­
+            ⭐
             <b>Coleccionista</b>
             <small>
               Consigue 20 estrellas
@@ -1117,8 +1118,8 @@ function App() {
                 : ''
             }
           >
-            ðŸ‘‘
-            <b>CampeÃ³n JUMATI</b>
+            👑
+            <b>Campeón JUMATI</b>
             <small>
               Consigue 50 estrellas
             </small>
@@ -1163,12 +1164,12 @@ function App() {
           className="back"
           onClick={() => go('menu')}
         >
-          â†
+          ←
         </button>
 
 
         <h1>
-          ðŸ“Š Mi progreso
+          📊 Mi progreso
         </h1>
 
 
@@ -1176,7 +1177,7 @@ function App() {
 
           <div>
             <b>
-              â­ {progress.stars}
+              ⭐ {progress.stars}
             </b>
             <small>
               Estrellas
@@ -1186,7 +1187,7 @@ function App() {
 
           <div>
             <b>
-              ðŸ§© {progress.completed.length}
+              🧩 {progress.completed.length}
             </b>
             <small>
               Rompecabezas
@@ -1196,7 +1197,7 @@ function App() {
 
           <div>
             <b>
-              ðŸŽ® {progress.mathCorrect}
+              🎮 {progress.mathCorrect}
             </b>
             <small>
               Retos correctos
@@ -1209,7 +1210,7 @@ function App() {
         <div className="progress-card">
 
           <b>
-            ðŸŽ® Juegos matemÃ¡ticos
+            🎮 Juegos matemáticos
           </b>
 
 
@@ -1227,7 +1228,7 @@ function App() {
 
 
           <b>
-            ðŸ§© Rompecabezas
+            🧩 Rompecabezas
           </b>
 
 
@@ -1667,7 +1668,7 @@ function PuzzleGame({
     } else if (moved) {
 
       /*
-        La soltÃ³ fuera del tablero.
+        La soltó fuera del tablero.
         La pieza vuelve a la bandeja.
       */
 
@@ -1680,7 +1681,7 @@ function PuzzleGame({
     } else {
 
       /*
-        No la arrastrÃ³:
+        No la arrastró:
         conservamos el modo tocar + tocar.
       */
 
@@ -1699,7 +1700,7 @@ function PuzzleGame({
 
 
         speak(
-          'Â¡Muy bien! Ahora busca su lugar.',
+          '¡Muy bien! Ahora busca su lugar.',
           gender,
           {
             rate: 1.05
@@ -1806,7 +1807,7 @@ function PuzzleGame({
           className="back"
           onClick={onBack}
         >
-          â†
+          ←
         </button>
 
 
@@ -1829,7 +1830,7 @@ function PuzzleGame({
 
 
             <strong>
-              ðŸ§© {placed.filter(Boolean).length}/{total}
+              🧩 {placed.filter(Boolean).length}/{total}
             </strong>
 
           </div>
@@ -1934,7 +1935,7 @@ function PuzzleGame({
                   className="reset-only"
                   onClick={reset}
                 >
-                  ðŸ”„ Reiniciar
+                  🔄 Reiniciar
                 </button>
 
               </div>
@@ -1999,8 +2000,8 @@ function PuzzleGame({
 
 
               <p className="touch-help">
-                ðŸ‘† Toca una pieza y luego su lugar,
-                o arrÃ¡strala con el dedo hasta el tablero.
+                👆 Toca una pieza y luego su lugar,
+                o arrástrala con el dedo hasta el tablero.
               </p>
 
             </div>
