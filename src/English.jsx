@@ -50,15 +50,19 @@ export default function English({onBack,onReward=()=>{}}){
   }else{safe(wrongSound);}
  };
  const nextQuiz=()=>{const next=newQuiz(topic,quiz);setQuiz(next);setSelected('');setCorrect(false);lock.current=false;speakQuiz(next.target);};
- return <div className="center jv-english">
+ return <div className="center jv-english" data-topic={topic}>
   <button className="back" type="button" onClick={onBack} aria-label="Volver al menú">←</button>
   <h1>Inglés</h1>
-  <div className="jv-english-tabs" aria-label="Temas">
-    {tabs.map(([id,icon,label])=><button type="button" key={id} className={topic===id?'active':''} aria-pressed={topic===id} onClick={()=>changeTopic(id)}>{icon} {label}</button>)}
-  </div>
-  <div className="jv-mode">
-   <button type="button" aria-pressed={mode==='learn'} className={mode==='learn'?'active':''} onClick={()=>changeMode('learn')}>📖 Aprende</button>
-   <button type="button" aria-pressed={mode==='quiz'} className={mode==='quiz'?'active':''} onClick={()=>changeMode('quiz')}>🎯 Adivina</button>
+  <div className="jv-english-tabs jm-english-grid" aria-label="Temas y modo de aprendizaje">
+    {tabs.map(([id,icon,label])=><button type="button" key={id} className={topic===id?'active':''} aria-pressed={topic===id} onClick={()=>changeTopic(id)}>
+      <span className="jm-tab-icon" aria-hidden="true">{icon}</span><span>{label}</span>
+    </button>)}
+    <button type="button" aria-pressed={mode==='learn'} className={'jm-mode'+(mode==='learn'?' active':'')} onClick={()=>changeMode('learn')}>
+      <span className="jm-tab-icon" aria-hidden="true">📖</span><span>Aprende</span>
+    </button>
+    <button type="button" aria-pressed={mode==='quiz'} className={'jm-mode'+(mode==='quiz'?' active':'')} onClick={()=>changeMode('quiz')}>
+      <span className="jm-tab-icon" aria-hidden="true">🎯</span><span>Adivina</span>
+    </button>
   </div>
   {mode==='learn'?<>
    <div className="math-card jv-ficha"
@@ -82,7 +86,7 @@ export default function English({onBack,onReward=()=>{}}){
    <div className="jv-quiz-options">
     {quiz.options.map(v=><button type="button" key={v[1]} aria-label={v[0]} aria-pressed={selected===v[1]} disabled={correct}
       className={selected===v[1]?(correct?'right':'wrong'):''} onClick={()=>choose(v)}>
-       <CardArt item={v} topic={topic} small/><span>{v[0]}</span>
+       <span className="jm-option-art"><CardArt item={v} topic={topic} small/></span><span>{v[0]}</span>
     </button>)}
    </div>
    <p className="jx-feedback" aria-live="polite">{correct?'¡Correcto! ⭐':selected?'Inténtalo otra vez.':'Selecciona la imagen.'}</p>

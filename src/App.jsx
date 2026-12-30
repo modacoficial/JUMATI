@@ -41,6 +41,8 @@ import { Visual, puzzleImageUrl } from './Visual';
 import './styles/jumati-realista.css';
 import './styles/jumati-portada.css';
 import './styles/jumati-perfiles.css';
+import MathGuide from './MathGuide';
+import './styles/jumati-mejoras.css';
 import { useLayoutEffect as useJumatiProfileEffect } from 'react';
 import { Leon, Cara } from './Dibujos';
 import { decir } from './services/sound';
@@ -564,7 +566,7 @@ function App() {
 
         <div className="cloud c2" />
 
-        {content}
+        {screen === 'math' ? <MathGuide type={gameType} math={math}>{content}</MathGuide> : content}
         {showBottomNav && bottomNav}
 
         <div className="ground" />

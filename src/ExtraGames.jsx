@@ -126,7 +126,7 @@ const banks = {
    Q('¿Con qué parte sonreímos?','😊','Boca','Pie','Codo')
   ],
   [
-   Q('¿Dónde están los dedos de las manos?','✋','En las manos','En las orejas','En la espalda'),
+   Q('¿Cuántos dedos tiene una mano?','✋','5','4','6'),
    Q('¿Qué sentido nos permite escuchar música?','🎵','Oído','Gusto','Olfato'),
    Q('¿Qué sentido usamos al probar una fruta?','🍎','Gusto','Vista','Oído'),
    Q('¿Qué órgano bombea sangre?','❤️','Corazón','Nariz','Estómago'),
@@ -153,6 +153,42 @@ const banks = {
  ]
 };
 
+// Ampliacion por edad: seis, seis, seis y cinco nuevas preguntas.
+const bodyMore = [
+  [
+    Q('¿Qué parte del cuerpo usamos para hablar?','👄','Boca','Orejas','Pies'),
+    Q('¿Qué parte tenemos encima de los hombros?','🧍','Cabeza','Rodilla','Mano'),
+    Q('¿Qué parte doblamos para agacharnos?','🚶','Rodillas','Ojos','Nariz'),
+    Q('¿Con qué parte agarramos un juguete?','🎁','Manos','Orejas','Pies'),
+    Q('¿Dónde tenemos las pestañas?','😊','Ojos','Codos','Rodillas'),
+    Q('¿Qué parte nos ayuda a saborear la comida?','👄','Lengua','Oreja','Nariz')
+  ],
+  [
+    Q('¿Qué sentido usamos para sentir si algo es suave?','✋','Tacto','Gusto','Oído'),
+    Q('¿Qué parte nos permite doblar el brazo?','💪','Codo','Rodilla','Tobillo'),
+    Q('¿Qué cubre y protege nuestro cuerpo?','🧍','Piel','Dientes','Cabello'),
+    Q('¿Qué parte une el pie con la pierna?','🚶','Tobillo','Codo','Cuello'),
+    Q('¿Por dónde podemos respirar con la boca cerrada?','😊','Nariz','Orejas','Ojos'),
+    Q('¿Qué parte une la mano con el antebrazo?','💪','Muñeca','Rodilla','Cuello')
+  ],
+  [
+    Q('¿Qué hace el corazón?','🧍','Bombea sangre','Digiere comida','Filtra orina'),
+    Q('¿Qué protege el corazón y los pulmones?','🦴','Caja torácica','Tibia','Mandíbula'),
+    Q('¿Qué órgano mezcla los alimentos con jugos gástricos?','🍲','Estómago','Cerebro','Corazón'),
+    Q('¿Qué conducto lleva los alimentos hacia el estómago?','🧍','Esófago','Tráquea','Arteria'),
+    Q('¿Qué músculos usamos al sonreír?','😊','De la cara','De los pies','De las piernas'),
+    Q('¿Qué parte detecta los olores?','🌸','Nariz','Lengua','Oídos')
+  ],
+  [
+    Q('¿Qué células transportan la mayor parte del oxígeno en la sangre?','','Glóbulos rojos','Plaquetas','Glóbulos blancos'),
+    Q('¿Dónde se intercambia oxígeno y dióxido de carbono en los pulmones?','🫁','Alvéolos','Huesos','Dientes'),
+    Q('¿Qué órgano produce la bilis?','🧍','Hígado','Corazón','Cerebro'),
+    Q('¿Qué une los músculos a los huesos?','💪','Tendones','Pestañas','Uñas'),
+    Q('¿Qué sistema coordina las respuestas del cuerpo ante estímulos?','🧍','Nervioso','Digestivo','Urinario')
+  ]
+];
+bodyMore.forEach((questions, level) => banks.body[level].push(...questions));
+
 function arithmetic(type,level,previous) {
   const bounds=[[1,3],[2,5],[2,10],[2,12]][level];
   let a=rand(...bounds), b=rand(...bounds);
@@ -168,7 +204,7 @@ function arithmetic(type,level,previous) {
   if(!isMul && level>=2) prompt='¿Cuánto es '+total+' ÷ '+a+'?';
   const distractors=new Set();
   [answer+1,answer-1,answer+2,answer-2,answer+a,answer+b].filter(n=>n>=0 && n!==answer).forEach(n=>distractors.add(n));
-  const options=shuffle([String(answer),...shuffle([...distractors]).slice(0,level===3?3:2).map(String)]);
+  const options=shuffle([String(answer),...shuffle([...distractors]).slice(0,2).map(String)]);
   return {prompt,visual:'',answer:String(answer),options,signature:type+':'+a+':'+b,groups:visual?{a,b,reveal:isMul}:null,total};
 }
 
@@ -191,18 +227,28 @@ function olderMath(type,level,previous) {
   }
   if(previous?.prompt===prompt)return olderMath(type,level,null);
   const wrong=[answer+1,answer+10,answer-1,answer-10,answer+2].filter(v=>v>=0 && v!==answer);
-  return {prompt,visual:'',answer:String(answer),options:shuffle([String(answer),...shuffle([...new Set(wrong)]).slice(0,3).map(String)])};
+  const board = type==='count'
+    ? [...(level===3?[Math.floor(answer/100)+' centenas']:[]), Math.floor(answer/10)%10+' decenas', answer%10+' unidades']
+    : type==='seq'?[String(a),String(a+b),String(a+2*b),'?']
+    : [String(a),type==='sum'?'+':'−',String(b),'=','?'];
+  return {prompt,visual:'',answer:String(answer),board,options:shuffle([String(answer),...shuffle([...new Set(wrong)]).slice(0,2).map(String)])};
 }
 
 function nextQuestion(type,level,previous,used) {
   if(ADVANCED_MATH.some(m=>m.id===type))return olderMath(type,level,previous);
   if(type==='multiply'||type==='divide') return arithmetic(type,level,previous);
   const bank=banks[type][level];
-  let remaining=bank.filter(q=>!used.current.has(q.prompt));
-  if(!remaining.length){used.current.clear();remaining=bank.filter(q=>q.prompt!==previous?.prompt);}
+  const key = q => JSON.stringify([q.prompt,q.answer,q.visual]);
+  let remaining=bank.filter(q=>!used.current.has(key(q)));
+  if(!remaining.length){
+    used.current.clear();
+    remaining=bank.filter(q=>!previous||key(q)!==key(previous));
+    if(!remaining.length) remaining=bank;
+  }
   const q=remaining[rand(0,remaining.length-1)];
-  used.current.add(q.prompt);
-  return {...q,options:shuffle(q.options)};
+  used.current.add(key(q));
+  const wrong=shuffle([...new Set(q.options.filter(v=>v!==q.answer))]).slice(0,2);
+  return {...q,options:shuffle([q.answer,...wrong])};
 }
 
 function Quiz({type,level,onReward}) {
@@ -253,6 +299,9 @@ function Quiz({type,level,onReward}) {
             <div className="jx-groups" aria-label={q.groups.a+' cestas'}>{Array.from({length:q.groups.a},(_,i)=><div className="jx-group basket" key={i}><Visual symbol="🧺" /></div>)}</div>
           </>
         ))}
+        {q.board && <div className={'jm-number-board'+(type==='count'?' jm-place-values':'')} aria-label="Numeros de la actividad">
+          {q.board.map((value,i)=><span key={i} className={value==='?'?'jm-blank':''}>{value}</span>)}
+        </div>}
         <div className="jx-options">
           {q.options.map(value=>(
             <button key={value} type="button" aria-pressed={selected===value} disabled={correct}
@@ -354,7 +403,7 @@ export default function ExtraGames({type,level=1,onBack,onReward}) {
  const m=[...EXTRA_GAMES,...ADVANCED_MATH].find(x=>x.id===type);
  const validLevel=Math.min(3,Math.max(0,Number(level)||0));
  if(!m)return <div className="center"><button className="btn blue" type="button" onClick={onBack}>Volver al menú</button></div>;
- return <div className="center jx-page">
+ return <div className="center jx-page" data-game={type}>
    <button className="back" type="button" aria-label="Volver al menú" onClick={onBack}>←</button>
    <h1 className="jx-title">{m.icon} {m.name}</h1>
    <p className="jx-level-caption">{LEVEL_LABELS[validLevel]}</p>
