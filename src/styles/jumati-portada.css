@@ -1,0 +1,136 @@
+/* JUMATI: marca original en 3D y portada sin marcos. */
+.app .logo.jv-brand-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(310px, 82vw);
+  margin: 0 auto 18px;
+  filter: none;
+  line-height: 1;
+  letter-spacing: 0;
+  pointer-events: none;
+}
+.app .jv-brand-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/1;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.app .jv-brand-logo .jv-logo-fallback {
+  font-size: clamp(30px, 9vw, 52px);
+  color: #297bbb;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 2px 0 #fff;
+  font-weight: 900;
+}
+.app .card-wrap .logo.jv-brand-logo { margin-bottom: 20px; }
+.app .jv-brand-header {
+  position: absolute;
+  z-index: 12;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.app .logo.jv-brand-compact {
+  width: clamp(116px, 33vw, 180px);
+  margin: 0;
+}
+.app .screen.jv-branded-screen {
+  padding-top: max(92px, calc(env(safe-area-inset-top, 0px) + 70px));
+}
+.app .screen.jv-home-screen {
+  display: block;
+  position: relative;
+  min-height: max(440px, 100vh);
+  min-height: max(440px, 100svh);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(#78d1ed 0%, #a9e2eb 43%, #93c849 65%, #82b937 100%);
+}
+.app .jv-home-screen .cloud,
+.app .jv-home-screen .ground { display: none; }
+.app .jv-home-landscape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+.app .jv-home-landscape::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background-image: var(--jv-landscape);
+  background-position: center;
+  background-size: cover;
+  filter: blur(25px);
+  opacity: .85;
+}
+.app .jv-home-landscape img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+}
+.app .center.jv-home-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  text-align: center;
+  z-index: 10;
+}
+.app .jv-home-content .jv-brand-hero {
+  position: absolute;
+  left: 50%;
+  top: 8.7%;
+  transform: translateX(-50%);
+  width: min(86%, 46vh, 510px);
+  width: min(86%, 46svh, 510px);
+  margin: 0;
+}
+.app .jv-home-content .jv-brand-hero img {
+  animation: jv-logo-welcome .65s cubic-bezier(.18,.85,.34,1.28) both;
+}
+/* Solo se reubica el botón. Se conservan sus clases, aspecto y onClick. */
+.app .jv-home-content > .btn.jugar {
+  position: absolute;
+  bottom: max(7%, calc(env(safe-area-inset-bottom, 0px) + 10px));
+  left: 0;
+  right: 0;
+  width: min(82%, 410px, max(220px, 48vh));
+  width: min(82%, 410px, max(220px, 48svh));
+  margin: 0 auto;
+}
+@media (min-aspect-ratio: 2/3) {
+  .app .jv-home-landscape img {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  }
+}
+@media (max-aspect-ratio: 2/3) and (min-aspect-ratio: 4/7) {
+  .app .jv-home-landscape img { object-fit: contain; }
+}
+@keyframes jv-logo-welcome {
+  from { opacity: .25; transform: scale(.92) translateY(-5px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .jv-home-content .jv-brand-hero img { animation: none; }
+}

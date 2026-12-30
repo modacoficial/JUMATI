@@ -39,6 +39,7 @@ import Reto from './Reto';
 import ExtraGames, { EXTRA_GAMES, levelForAge, ExtraProgress } from './ExtraGames';
 import { Visual, puzzleImageUrl } from './Visual';
 import './styles/jumati-realista.css';
+import './styles/jumati-portada.css';
 import { Leon, Cara } from './Dibujos';
 import { decir } from './services/sound';
 
@@ -47,16 +48,16 @@ import { decir } from './services/sound';
    LOGO
    ========================================================= */
 
-const Logo = () => (
-  <div className="logo">
-    <span>J</span>
-    <span>U</span>
-    <span>M</span>
-    <span>A</span>
-    <span>T</span>
-    <span>I</span>
-  </div>
-);
+const BRAND_ROOT = import.meta.env.BASE_URL + 'imagenes/portada/';
+const Logo = ({ compact = false, hero = false } = {}) => {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className={'logo jv-brand-logo' + (compact ? ' jv-brand-compact' : '') + (hero ? ' jv-brand-hero' : '')}>
+      {failed ? <span className="jv-logo-fallback">JUMATI</span> :
+        <img src={BRAND_ROOT + 'jumati-logo.png'} alt="JUMATI" draggable="false" onError={() => setFailed(true)} />}
+    </div>
+  );
+};
 
 
 /* =========================================================
@@ -535,11 +536,15 @@ function App() {
       <button type="button" className="jv-exit" onClick={() => { logout(); setCurrent(null); try { stopMusic(); } catch {} go('home'); }}><span aria-hidden="true">🚪</span>Salir</button>
     </nav>
   );
+  const homeScreen = screen === 'home';
+  const compactBrand = !['home','who','register','menu'].includes(screen);
   const shell = content => (
 
     <main className="app">
 
-      <section className={`screen${showBottomNav ? " jx-nav-screen" : ""}`}>
+      <section className={`screen${showBottomNav ? " jx-nav-screen" : ""}${homeScreen ? " jv-home-screen" : ""}${compactBrand ? " jv-branded-screen" : ""}`}>
+        {homeScreen && <div className="jv-home-landscape" aria-hidden="true" style={{"--jv-landscape": "url(" + BRAND_ROOT + "jumati-paisaje.png)"}}><img src={BRAND_ROOT + "jumati-paisaje.png"} alt="" draggable="false" /></div>}
+        {compactBrand && <div className="jv-brand-header"><Logo compact /></div>}
 
         <div className="cloud c1" />
 
@@ -562,9 +567,8 @@ function App() {
 
   if (screen === 'home') {
     return shell(
-      <div className="center">
-        <Logo />
-        <div className="mascota"><Visual name="mascot-lion" symbol="🦁" alt="León de JUMATI" className="jv-mascot" /></div>
+      <div className="center jv-home-content">
+        <Logo hero />
         <button type="button" className="btn jugar" onClick={() => {
           const hay = getUsers().length > 0;
           go(hay ? 'who' : 'register');
@@ -1795,7 +1799,8 @@ function PuzzleGame({
 
     <main className="app">
 
-      <section className="screen puzzle-screen">
+      <section className="screen puzzle-screen jv-branded-screen">
+        <div className="jv-brand-header"><Logo compact /></div>
 
         <button
           type="button"
