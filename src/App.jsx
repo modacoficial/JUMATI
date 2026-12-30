@@ -40,6 +40,8 @@ import ExtraGames, { EXTRA_GAMES, levelForAge, ExtraProgress } from './ExtraGame
 import { Visual, puzzleImageUrl } from './Visual';
 import './styles/jumati-realista.css';
 import './styles/jumati-portada.css';
+import './styles/jumati-perfiles.css';
+import { useLayoutEffect as useJumatiProfileEffect } from 'react';
 import { Leon, Cara } from './Dibujos';
 import { decir } from './services/sound';
 
@@ -537,6 +539,18 @@ function App() {
     </nav>
   );
   const homeScreen = screen === 'home';
+  // Tema visual automatico: se activa solo en el perfil en uso.
+  const jvProfileTheme = current?.user && !['home','who','register','login','profiles'].includes(screen)
+    ? (current.gender === 'nina' ? 'nina' : 'nino') : '';
+  useJumatiProfileEffect(() => {
+    const html = document.documentElement;
+    if (jvProfileTheme) html.setAttribute('data-jumati-profile', jvProfileTheme);
+    else html.removeAttribute('data-jumati-profile');
+    return () => {
+      if (html.getAttribute('data-jumati-profile') === jvProfileTheme)
+        html.removeAttribute('data-jumati-profile');
+    };
+  }, [jvProfileTheme]);
   const compactBrand = !['home','who','register','menu'].includes(screen);
   const shell = content => (
 

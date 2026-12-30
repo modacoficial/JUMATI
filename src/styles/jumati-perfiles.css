@@ -1,0 +1,56 @@
+/* JUMATI: dos paisajes originales y automaticos, sin preferencias de color. */
+html[data-jumati-profile="nino"] {
+  --jv-profile-bg: #dceff8;
+  --jv-profile-image: url("../assets/jumati-perfiles/paisaje-nino.jpg");
+  --jv-profile-wash: linear-gradient(180deg,
+    rgba(230, 248, 255, .42) 0%,
+    rgba(233, 249, 251, .56) 38%,
+    rgba(235, 249, 239, .38) 74%,
+    rgba(235, 249, 239, .16) 100%);
+}
+html[data-jumati-profile="nina"] {
+  --jv-profile-bg: #fce4ef;
+  --jv-profile-image: url("../assets/jumati-perfiles/paisaje-nina.jpg");
+  --jv-profile-wash: linear-gradient(180deg,
+    rgba(255, 232, 241, .40) 0%,
+    rgba(255, 238, 247, .58) 38%,
+    rgba(255, 238, 244, .36) 74%,
+    rgba(255, 239, 244, .15) 100%);
+}
+
+/* El atributo desaparece al volver a inicio, perfiles o registro.
+ * Se aplica tambien al rompecabezas, aun si tiene un contenedor independiente. */
+html[data-jumati-profile] .app {
+  background-color: var(--jv-profile-bg);
+}
+html[data-jumati-profile] .app .screen:not(.jv-home-screen) {
+  background-color: var(--jv-profile-bg);
+  background-image: var(--jv-profile-wash), var(--jv-profile-image);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center, right bottom;
+  background-attachment: scroll;
+}
+/* Retirar solo las antiguas nubes y suelo decorativos del paisaje anterior. */
+html[data-jumati-profile] .app .screen:not(.jv-home-screen) .cloud,
+html[data-jumati-profile] .app .screen:not(.jv-home-screen) .ground {
+  display: none;
+}
+/* Mejor lectura sobre el paisaje, manteniendo la tipografia y colores de cada juego. */
+html[data-jumati-profile] .app .screen:not(.jv-home-screen) .jx-section-title {
+  text-shadow: 0 1px 2px #fff, 0 0 8px #fff;
+}
+/* En pantallas anchas usamos una foto central adaptada, sin fondos fijos
+   (evita problemas de scroll en Safari iPhone). */
+@media (min-width: 900px) {
+  html[data-jumati-profile] .app .screen:not(.jv-home-screen) {
+    background-size: cover;
+    background-position: center 82%;
+  }
+}
+/* Si el usuario usa alto contraste, el color de fondo permanece en modo forzado. */
+@media (forced-colors: active) {
+  html[data-jumati-profile] .app .screen:not(.jv-home-screen) {
+    background-image: none;
+  }
+}
