@@ -4,8 +4,8 @@ import React from 'react';
 // El audio original se conserva intacto.
 const guides = {
   count: ['Cuenta los dibujos', 'Toca los objetos y selecciona cuántos hay en total.'],
-  sum: ['Vamos a sumar', 'Junta las dos cantidades y selecciona el resultado.'],
-  sub: ['Vamos a restar', 'Quita la segunda cantidad de la primera y selecciona lo que queda.'],
+  sum: ['Vamos a sumar', 'Suma las dos cantidades y selecciona el resultado.'],
+  sub: ['Vamos a restar', 'Resta la segunda cantidad a la primera y selecciona el resultado.'],
   seq: ['Completa la serie', 'Observa el patrón de los números y elige el que sigue.']
 };
 export default function MathGuide({ type, math, children }) {

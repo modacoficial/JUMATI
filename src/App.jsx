@@ -43,6 +43,7 @@ import './styles/jumati-portada.css';
 import './styles/jumati-perfiles.css';
 import MathGuide from './MathGuide';
 import './styles/jumati-mejoras.css';
+import './styles/jumati-retos.css';
 import { useLayoutEffect as useJumatiProfileEffect } from 'react';
 import { Leon, Cara } from './Dibujos';
 import { decir } from './services/sound';
@@ -190,6 +191,20 @@ function App() {
   const [extraType, setExtraType] = useState(null);
   const gameLevel = levelForAge(current?.age);
   const openExtra = type => { setExtraType(type); go('extra'); };
+  const recordRound = (id, stats) => {
+    if (!current?.user || !id || !stats) return;
+    const p = getProgress(current.user);
+    const previous = p.learningRounds?.[id] || {};
+    p.learningRounds = {
+      ...(p.learningRounds || {}),
+      [id]: {
+        completed: (Number(previous.completed) || 0) + 1,
+        correct: (Number(previous.correct) || 0) + (Number(stats.correct) || 0),
+        attempts: (Number(previous.attempts) || 0) + (Number(stats.attempts) || 0)
+      }
+    };
+    saveProgress(current.user, p);
+  };
   const rewardExtra = () => {
     if (!current?.user || !extraType) return;
     const p = getProgress(current.user);
@@ -651,10 +666,10 @@ function App() {
         </div>
         <h2 className="jx-section-title">🎮 Juguemos</h2>
         <div className="islas">
-          {[['🍎', 'Contar', '#8FD0FF', () => startGame('count')],
-            ['➕', 'Sumas', '#A8E6A1', () => startGame('sum')],
-            ['➖', 'Restas', '#FFC48A', () => startGame('sub')],
-            ['🔢', 'Series', '#FFE680', () => startGame('seq')],
+          {[['🍎', 'Contar', '#8FD0FF', () => openExtra('count')],
+            ['➕', 'Sumas', '#A8E6A1', () => openExtra('sum')],
+            ['➖', 'Restas', '#FFC48A', () => openExtra('sub')],
+            ['🔢', 'Series', '#FFE680', () => openExtra('seq')],
             ['🦜', 'Inglés', '#D4BBFF', () => go('english')],
             ['🧩', 'Puzzles', '#FFB3C7', () => go('puzzles')],
             ...EXTRA_GAMES.slice(0,2).map(m => [m.icon,m.name,m.color,() => openExtra(m.id)])
@@ -678,12 +693,12 @@ function App() {
 
   if (screen === 'extra') {
     return shell(<ExtraGames key={extraType+'-'+gameLevel} type={extraType} level={gameLevel}
-      onBack={() => go('menu')} onReward={rewardExtra} />);
+      onBack={() => go('menu')} onReward={rewardExtra} playerName={current?.name} onComplete={stats => recordRound(extraType,stats)} />);
   }
 
   if (screen === 'english') {
     return shell(
-      <English onBack={() => go('menu')} onReward={() => {
+      <English playerName={current?.name} onComplete={recordRound} onBack={() => go('menu')} onReward={() => {
         if (!current?.user) return;
         const p = getProgress(current.user);
         p.stars = (Number(p.stars) || 0) + 1;
@@ -726,7 +741,7 @@ function App() {
           <button
             type="button"
             onClick={() =>
-              startGame('sum')
+              openExtra('sum')
             }
           >
             <span>➕</span>
@@ -738,7 +753,7 @@ function App() {
           <button
             type="button"
             onClick={() =>
-              startGame('sub')
+              openExtra('sub')
             }
           >
             <span>➖</span>
@@ -750,7 +765,7 @@ function App() {
           <button
             type="button"
             onClick={() =>
-              startGame('count')
+              openExtra('count')
             }
           >
             <span>🍎</span>
@@ -762,7 +777,7 @@ function App() {
           <button
             type="button"
             onClick={() =>
-              startGame('seq')
+              openExtra('seq')
             }
           >
             <span>🔢</span>
@@ -1259,7 +1274,7 @@ function App() {
 
           <small>{puzPct}%</small>
         </div>
-        <ExtraProgress counts={progress.extraGames} />
+        <ExtraProgress counts={progress.extraGames} rounds={progress.learningRounds} />
 
       </div>
     );
